@@ -1,0 +1,4 @@
+ 0 [rockchiprk809  ]: rockchip-rk809 - rockchip-rk809
+                      rockchip-rk809
+ 1 [rockchiphdmi   ]: rockchip-hdmi - rockchip-hdmi
+                      rockchip-hdmi

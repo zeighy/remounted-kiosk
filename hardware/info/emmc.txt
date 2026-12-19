@@ -1,0 +1,18 @@
+name    A3A551
+manfid  0x0000d6
+oemid   0x0103
+date    08/2022
+type    MMC
+csd     d0ffff329f5903ffffffffef96400000
+fwrev   0x1200000000000000
+hwrev   0x0
+clock:		200000000 Hz
+actual clock:	200000000 Hz
+vdd:		18 (3.0 ~ 3.1 V)
+bus mode:	2 (push-pull)
+chip select:	0 (don't care)
+power mode:	2 (on)
+bus width:	3 (8 bits)
+timing spec:	9 (mmc HS200)
+signal voltage:	1 (1.80 V)
+driver type:	0 (driver type B)

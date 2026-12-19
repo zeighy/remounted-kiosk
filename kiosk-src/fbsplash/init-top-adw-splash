@@ -1,0 +1,9 @@
+#!/bin/sh
+# start the boot splash in the background; nothing waits for it, so it cannot delay or block the boot
+PREREQ=""
+prereqs() { echo "$PREREQ"; }
+case "$1" in prereqs) prereqs; exit 0;; esac
+if [ -x /sbin/adw-fbsplash ]; then
+	/sbin/adw-fbsplash /usr/share/adw-splash 45 </dev/null >/dev/null 2>&1 &
+fi
+exit 0

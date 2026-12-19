@@ -1,0 +1,9 @@
+0-001c tcs4525 fan53555-regulator
+0-0020 rk809 rk808
+1-0027 gs_da223 gsensor_mir3da
+1-0040 gsl1680 silead_ts
+1-0051 hym8563 rtc-hym8563
+i2c-0 rk3x-i2c 
+i2c-1 rk3x-i2c 
+i2c-6 DP-AUX 
+i2c-7 DesignWare HDMI 

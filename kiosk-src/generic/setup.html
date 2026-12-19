@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kiosk setup</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0f14; color: #d6dce6; font-family: "Noto Sans", sans-serif; overflow: hidden; }
+  main { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(90vw, 1100px); }
+  h1 { font-size: 5vmin; font-weight: 600; margin: 0 0 3vmin; color: #fff; }
+  ol { font-size: 2.8vmin; line-height: 1.6; margin: 0; padding-left: 1.4em; }
+  li { margin-bottom: 1.2vmin; }
+  code { background: #1d2230; padding: .1em .45em; border-radius: .4em; color: #9fc0ff; }
+  p { font-size: 2.2vmin; color: #8b93a3; margin-top: 3vmin; }
+  #clock { position: absolute; right: 3vmin; bottom: 3vmin; font-size: 3vmin; color: #6b7385; }
+</style>
+</head>
+<body>
+<main>
+  <h1>This kiosk is not set up yet</h1>
+  <ol>
+    <li>Network: plug in Ethernet, or put your Wi-Fi name and password in <code>adw-wifi.txt</code> on the card's boot partition (readable from Windows) and restart.</li>
+    <li>Open the admin page from a computer on the same network: <code>http://adw-kiosk:8080</code> (or the address your router shows for <code>adw-kiosk</code>).</li>
+    <li>Sign in with the admin password that came with this image, then add your pages on the <b>Pages</b> tab and photos on the <b>Offline photos</b> tab.</li>
+    <li>Optional: join Tailscale over SSH with <code>sudo tailscale up</code>.</li>
+  </ol>
+  <p>This screen is replaced as soon as the first page is saved.</p>
+</main>
+<div id="clock"></div>
+<script>
+  function tick() { document.getElementById("clock").textContent = new Date().toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" }); }
+  tick(); setInterval(tick, 10000);
+  // slow drift so nothing stays in one spot (burn-in)
+  let t = 0; setInterval(() => { t += 1; document.querySelector("main").style.transform =
+    `translate(calc(-50% + ${Math.sin(t / 40) * 2}vw), calc(-50% + ${Math.cos(t / 55) * 2}vh))`; }, 1000);
+</script>
+</body>
+</html>

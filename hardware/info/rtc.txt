@@ -1,0 +1,5 @@
+total 0
+lrwxrwxrwx 1 root root 0 Dec  3 21:36 rtc0 -> ../../devices/platform/fe5a0000.i2c/i2c-1/1-0051/rtc/rtc0
+lrwxrwxrwx 1 root root 0 Dec  3 21:36 rtc1 -> ../../devices/platform/fdd40000.i2c/i2c-0/0-0020/rk817-rtc/rtc/rtc1
+rtc-hym8563 1-0051
+rk808-rtc rk817-rtc

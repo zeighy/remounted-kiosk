@@ -1,0 +1,61 @@
+[stage] snapshot of @ taken at 2026-12-03T23:11:26-05:00
+[stage] copied /boot
+[stage] removed stage/home/admin/.ssh/authorized_keys
+[stage] removed stage/etc/ssh/ssh_host_ecdsa_key
+[stage] removed stage/etc/ssh/ssh_host_ecdsa_key.pub
+[stage] removed stage/etc/ssh/ssh_host_ed25519_key
+[stage] removed stage/etc/ssh/ssh_host_ed25519_key.pub
+[stage] removed stage/etc/ssh/ssh_host_rsa_key
+[stage] removed stage/etc/ssh/ssh_host_rsa_key.pub
+[stage] added ssh.service drop-in that regenerates host keys
+[stage] locked password hashes in /etc/shadow
+[stage] locked password hashes in /etc/shadow-
+[stage] removed stage/etc/adw-kiosk/admin-password
+[stage] removed stage/etc/adw-kiosk/kiosk.json.bak
+[stage] removed stage/etc/adw-kiosk/kiosk.json.real
+[stage] kiosk.json: page list emptied (other settings kept)
+[stage] removed stage/etc/NetworkManager/system-connections/adw-wifi.nmconnection
+[stage] removed stage/var/lib/NetworkManager/internal-<REDACTED-UUID>-wlan0.lease
+[stage] removed stage/var/lib/NetworkManager/internal-<REDACTED-UUID>-enx<REDACTED-MAC>.lease
+[stage] removed stage/var/lib/NetworkManager/secret_key
+[stage] removed stage/var/lib/NetworkManager/seen-bssids
+[stage] removed stage/var/lib/NetworkManager/timestamps
+[stage] removed stage/var/lib/tailscale/derpmap.cached.json
+[stage] removed stage/var/lib/tailscale/dns-cache
+[stage] removed stage/var/lib/tailscale/files
+[stage] removed stage/var/lib/tailscale/profile-data
+[stage] removed stage/var/lib/tailscale/tailscaled.log1.txt
+[stage] removed stage/var/lib/tailscale/tailscaled.log2.txt
+[stage] removed stage/var/lib/tailscale/tailscaled.log.conf
+[stage] removed stage/var/lib/tailscale/tailscaled.state
+[stage] boot/adw-wifi.txt reset from template
+[stage] servmon agent.conf: URL and token blanked
+[stage] removed stage/etc/systemd/system/timers.target.wants/servmon-agent.timer
+[stage] removed stage/etc/cockpit/ws-certs.d/0-self-signed.cert
+[stage] removed stage/etc/cockpit/ws-certs.d/0-self-signed.key
+[stage] removed stage/var/lib/systemd/random-seed
+[stage] removed stage/var/lib/bluetooth/<REDACTED-BT-MAC>
+[stage] new machine-id written
+[stage] removed stage/home/admin/.config/chromium
+[stage] removed stage/home/admin/.config/chromium-headless
+[stage] removed stage/home/kiosk/.config/chromium
+[stage] removed stage/home/kiosk/.config/chromium-kiosk
+[stage] removed stage/home/admin/.local/share/pki
+[stage] removed stage/home/kiosk/.local/share/pki
+[stage] removed stage/home/admin/.bash_history
+[stage] removed stage/root/.bash_history
+[stage] removed stage/root/.wget-hsts
+[stage] emptied stage/home/kiosk/.cache
+[stage] emptied stage/home/admin/.cache
+[stage] emptied stage/var/tmp
+[stage] removed stage/var/lib/wtmpdb/wtmp.db
+[stage] removed stage/var/lib/sudo/lectured
+[stage] removed stage/var/log/journal/<REDACTED-MACHINE-ID>
+[stage] logs truncated
+[stage] removed stage/var/cache/apt/archives/device-tree-compiler_1.7.2-2+b1_arm64.deb
+[stage] removed stage/var/cache/apt/archives/libfdt1_1.7.2-2+b1_arm64.deb
+[stage] removed stage/var/cache/apt/pkgcache.bin
+[stage] removed stage/var/cache/apt/srcpkgcache.bin
+[stage] scrub done
+2.7G	/run/adwbak/top/adw-backup-work/stage
+[stage] added adw-access-provision (+unit, template, boot/adw-access.txt) and adw-post-restore

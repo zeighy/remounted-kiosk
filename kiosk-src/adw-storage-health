@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""adw-storage-health: daily eMMC wear report (JEDEC eMMC 5.0+ health registers via sysfs).
+
+Writes /var/lib/adw-kiosk/storage-health.json (shown on the admin page) and appends one line per run to
+/var/lib/adw-kiosk/storage-health.log so changes over the years are visible. Read-only on the eMMC.
+"""
+import glob, json, os, time
+
+OUT = "/var/lib/adw-kiosk/storage-health.json"
+LOG = "/var/lib/adw-kiosk/storage-health.log"
+EOL = {1: "normal", 2: "warning (80% of spare blocks used)", 3: "urgent (spare blocks nearly exhausted)"}
+
+
+def rd(p):
+    try:
+        with open(p) as f: return f.read().strip()
+    except OSError: return ""
+
+
+def life(v):
+    """life_time byte: 0x01 = 0-10% of rated wear used ... 0x0A = 90-100%, 0x0B = exceeded."""
+    if v in (None, 0): return None, "not reported"
+    if v >= 0x0B: return 100, "beyond rated life"
+    return (v - 1) * 10, f"{(v - 1) * 10}-{v * 10}% used"
+
+
+def main():
+    disks = []
+    root_dev = os.path.basename(os.path.realpath("/dev/disk/by-uuid/" + rd("/proc/cmdline").split("root=UUID=")[1].split()[0])) \
+        if "root=UUID=" in rd("/proc/cmdline") else ""
+    for d in sorted(glob.glob("/sys/block/mmcblk[0-9]")):
+        name = os.path.basename(d)
+        typ = rd(f"{d}/device/type")
+        stat = rd(f"{d}/stat").split()
+        info = {"device": name, "type": typ, "model": rd(f"{d}/device/name"),
+                "size_gb": round(int(rd(f"{d}/size") or 0) * 512 / 1e9, 1),
+                "written_since_boot_gb": round(int(stat[6]) * 512 / 1e9, 2) if len(stat) > 6 else None,
+                "holds_root": root_dev.startswith(name)}
+        if typ == "MMC":
+            lt = rd(f"{d}/device/life_time").split()
+            a = int(lt[0], 16) if lt else None
+            b = int(lt[1], 16) if len(lt) > 1 else None
+            eol = int(rd(f"{d}/device/pre_eol_info") or "0", 16)
+            pa, ta = life(a); pb, tb = life(b)
+            worst = max(p for p in (pa, pb, 0) if p is not None)
+            info.update({"life_a": ta, "life_b": tb, "pre_eol": EOL.get(eol, "not reported"),
+                         "wear_pct_max": worst,
+                         "status": "urgent" if eol == 3 else "warning" if eol == 2 or worst >= 80 else "ok"})
+        disks.append(info)
+    rep = {"time": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "disks": disks}
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT + ".tmp", "w") as f: json.dump(rep, f, indent=1)
+    os.replace(OUT + ".tmp", OUT)
+    for x in disks:
+        if x["type"] == "MMC":
+            line = f'{time.strftime("%F")} {x["device"]} {x["model"]} A={x["life_a"]} B={x["life_b"]} eol={x["pre_eol"]} written_since_boot={x["written_since_boot_gb"]}GB'
+            with open(LOG, "a") as f: f.write(line + "\n")
+            print(line)
+
+
+if __name__ == "__main__":
+    main()

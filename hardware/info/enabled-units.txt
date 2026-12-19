@@ -1,0 +1,43 @@
+UNIT FILE                         STATE   PRESET
+adw-admin.service                 enabled enabled
+adw-audio.service                 enabled enabled
+adw-kiosk.service                 enabled enabled
+adw-kioskd.service                enabled enabled
+adw-rotate.service                enabled enabled
+adw-update-verify.service         enabled enabled
+adw-wifi-provision.service        enabled enabled
+bluetooth.service                 enabled enabled
+chrony.service                    enabled enabled
+console-setup.service             enabled enabled
+cron.service                      enabled enabled
+e2scrub_reap.service              enabled enabled
+fake-hwclock-load.service         enabled enabled
+fake-hwclock-save.service         enabled enabled
+keyboard-setup.service            enabled enabled
+NetworkManager-dispatcher.service enabled enabled
+NetworkManager.service            enabled enabled
+nftables.service                  enabled enabled
+openvpn.service                   enabled enabled
+rsyslog.service                   enabled enabled
+ssh.service                       enabled enabled
+sshd-keygen.service               enabled enabled
+systemd-pstore.service            enabled enabled
+systemd-resolved.service          enabled enabled
+tailscaled.service                enabled enabled
+unattended-upgrades.service       enabled enabled
+wpa_supplicant.service            enabled enabled
+cockpit.socket                    enabled enabled
+remote-fs.target                  enabled enabled
+adw-netwatch.timer                enabled enabled
+adw-storage-health.timer          enabled enabled
+adw-update.timer                  enabled enabled
+apt-daily.timer                   enabled enabled
+dpkg-db-backup.timer              enabled enabled
+e2scrub_all.timer                 enabled enabled
+fake-hwclock-save.timer           enabled enabled
+fstrim.timer                      enabled enabled
+logrotate.timer                   enabled enabled
+man-db.timer                      enabled enabled
+servmon-agent.timer               enabled enabled
+
+40 unit files listed.

@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""adw-audio-jack: built-in speaker on/off following the headphone jack.
+
+The built-in speaker amplifier and the 3.5 mm jack share the RK809 codec's headphone/line output. The
+amplifier is enabled by GPIO3_A7 (Android's "headset_switch_gpio"). This keeps it on while the jack is
+empty and off while something is plugged in, so a connected speaker/headphones play alone.
+Jack state comes from the rk809 sound card's "Headset" input device (SW_HEADPHONE_INSERT / SW_LINEOUT_INSERT;
+needs the hp-det pin with pull-up, set in the device tree).
+"""
+import fcntl, glob, os, select, signal, struct, subprocess, sys, time
+
+CHIP, LINE = "gpiochip3", 7
+SW_HEADPHONE_INSERT, SW_LINEOUT_INSERT = 2, 6
+EVIOCGSW = (2 << 30) | (8 << 16) | (ord("E") << 8) | 0x1b
+holder = None
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def set_amp(on):
+    """gpioset holds the line only while it runs, so keep one running with the wanted value."""
+    global holder
+    if holder:
+        holder.terminate(); holder.wait()
+    holder = subprocess.Popen(["gpioset", "-c", CHIP, f"{LINE}={1 if on else 0}"])
+    log("built-in speaker", "ON" if on else "OFF (jack in use)")
+
+
+def find_jack():
+    for d in glob.glob("/sys/class/input/event*"):
+        try:
+            if open(d + "/device/name").read().strip().endswith("Headset"):
+                return "/dev/input/" + os.path.basename(d)
+        except OSError:
+            pass
+    return None
+
+
+def plugged(fd):
+    buf = bytearray(8)
+    fcntl.ioctl(fd, EVIOCGSW, buf)
+    bits = int.from_bytes(buf, "little")
+    return bool(bits & (1 << SW_HEADPHONE_INSERT) or bits & (1 << SW_LINEOUT_INSERT))
+
+
+def main():
+    signal.signal(signal.SIGTERM, lambda *a: sys.exit(0))
+    dev = None
+    for _ in range(30):                      # the sound card may appear a little after boot
+        dev = find_jack()
+        if dev: break
+        time.sleep(1)
+    if not dev:
+        log("no headset input device: keeping the built-in speaker on")
+        set_amp(True)
+        while True: time.sleep(3600)
+    fd = os.open(dev, os.O_RDONLY | os.O_NONBLOCK)
+    state = plugged(fd); set_amp(not state)
+    while True:
+        if select.select([fd], [], [], 30)[0]:
+            os.read(fd, 24 * 64)              # contents don't matter; re-read the authoritative state
+        now = plugged(fd)
+        if now != state:
+            state = now; set_amp(not state)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    finally:
+        if holder: holder.terminate()

@@ -1,0 +1,53 @@
+Module                  Size  Used by
+xt_connmark            16384  6
+xt_conntrack           16384  4
+xt_MASQUERADE          16384  2
+xt_tcpudp              16384  0
+xt_mark                16384  2
+nft_compat             20480  14
+nft_chain_nat          16384  2
+nf_nat                 36864  2 nft_chain_nat,xt_MASQUERADE
+udp_diag               16384  0
+tcp_diag               16384  0
+inet_diag              24576  2 tcp_diag,udp_diag
+tun                    45056  8
+rfcomm                 61440  2
+bnep                   24576  2
+hci_uart              110592  0
+btqca                  20480  1 hci_uart
+btrtl                  24576  1 hci_uart
+btbcm                  24576  1 hci_uart
+bcmdhd               1323008  0
+btintel                36864  1 hci_uart
+brcmfmac              266240  0
+brcmutil               16384  1 brcmfmac
+silead                 20480  0
+rk805_pwrkey           16384  0
+panfrost               61440  4
+drm_shmem_helper       20480  1 panfrost
+gpu_sched              40960  1 panfrost
+binfmt_misc            20480  1
+joydev                 24576  0
+nft_ct                 20480  1
+nf_conntrack          122880  5 xt_conntrack,nf_nat,nft_ct,xt_connmark,xt_MASQUERADE
+nf_defrag_ipv6         20480  1 nf_conntrack
+nf_defrag_ipv4         16384  1 nf_conntrack
+nf_tables             204800  137 nft_ct,nft_compat,nft_chain_nat
+da223                  24576  0
+sensor_dev             32768  2 da223
+fuse                  118784  1
+nfnetlink              20480  3 nft_compat,nf_tables
+ip_tables              28672  0
+x_tables               28672  7 xt_conntrack,nft_compat,xt_tcpudp,xt_connmark,ip_tables,xt_MASQUERADE,xt_mark
+ipv6                  458752  49 udp_diag
+btrfs                1249280  1
+blake2b_generic        20480  0
+xor                    16384  1 btrfs
+xor_neon               20480  1 xor
+raid6_pq              102400  1 btrfs
+panel_simple           86016  0
+rockchip_cpuinfo       16384  0
+uio_pdrv_genirq        16384  0
+adc_keys               16384  0
+pwm_bl                 16384  0
+uio                    20480  1 uio_pdrv_genirq

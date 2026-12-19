@@ -1,0 +1,24 @@
+filename:       /lib/modules/6.1.172-vendor-rk35xx/updates/silead.ko
+license:        GPL
+description:    Silead I2C touchscreen driver
+author:         Robert Dolca <robert.dolca@intel.com>
+srcversion:     800B39983091D54371B1F9E
+alias:          i2c:mssl1680
+alias:          i2c:gsl3692
+alias:          i2c:gsl3675
+alias:          i2c:gsl3670
+alias:          i2c:gsl1688
+alias:          i2c:gsl1680
+alias:          of:N*T*Csilead,gsl3692C*
+alias:          of:N*T*Csilead,gsl3692
+alias:          of:N*T*Csilead,gsl3675C*
+alias:          of:N*T*Csilead,gsl3675
+alias:          of:N*T*Csilead,gsl3670C*
+alias:          of:N*T*Csilead,gsl3670
+alias:          of:N*T*Csilead,gsl1688C*
+alias:          of:N*T*Csilead,gsl1688
+alias:          of:N*T*Csilead,gsl1680C*
+alias:          of:N*T*Csilead,gsl1680
+depends:        
+name:           silead
+vermagic:       6.1.172-vendor-rk35xx SMP mod_unload modversions aarch64

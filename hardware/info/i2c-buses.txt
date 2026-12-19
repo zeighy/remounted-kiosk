@@ -1,0 +1,4 @@
+i2c-0	i2c       	rk3x-i2c                        	I2C adapter
+i2c-1	i2c       	rk3x-i2c                        	I2C adapter
+i2c-6	i2c       	DP-AUX                          	I2C adapter
+i2c-7	i2c       	DesignWare HDMI                 	I2C adapter

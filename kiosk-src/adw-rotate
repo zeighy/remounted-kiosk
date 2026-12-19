@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""adw-rotate: screen orientation from the DA223 accelerometer (or a fixed setting).
+
+kiosk.json:
+  "rotation": "auto" | "landscape" | "portrait-left" | "portrait-right" | "landscape-flipped"
+              (portrait-left = top of the picture on the physical left edge)
+  "rotation_swap_portrait": false   # flip if auto picks the wrong portrait direction
+
+Applies an orientation by (1) setting the cage output transform (wlr-randr) and (2) giving the touch
+panel the matching libinput calibration matrix (udev property + driver rebind), then publishes it in
+/run/adw-rotate/rotation for the controller's swipe detection.
+"""
+import fcntl, glob, json, math, os, select, struct, subprocess, sys, time
+
+CONFIG = "/etc/adw-kiosk/kiosk.json"
+RUNFILE = "/run/adw-rotate/rotation"
+RULE = "/etc/udev/rules.d/92-adw-touch-rotation.rules"
+TOUCH_NAME, TOUCH_I2C, TOUCH_DRV = "silead_ts", "1-0040", "/sys/bus/i2c/drivers/silead_ts"
+WAYLAND = {"XDG_RUNTIME_DIR": "/run/user/1001", "WAYLAND_DISPLAY": "wayland-0"}
+OUTPUT = "eDP-1"
+
+# Touch calibration measured on 2026-11-16 (9-point fit, landscape): raw (u,v) -> screen (lx,ly)
+#   lx = 1.0891 u - 0.0128      ly = -0.9493 v + 0.9996
+# Each orientation composes that with the rotation of the picture.
+MATRIX = {
+    "landscape":         "1.0891 0 -0.0128 0 -0.9493 0.9996",
+    "portrait-left":     "0 0.9493 0.0004 1.0891 0 -0.0128",     # (1-ly, lx)
+    "portrait-right":    "0 -0.9493 0.9996 -1.0891 0 1.0128",    # (ly, 1-lx)
+    "landscape-flipped": "-1.0891 0 1.0128 0 0.9493 0.0004",     # (1-lx, 1-ly)
+}
+TRANSFORM = {"landscape": "normal", "portrait-left": "90", "portrait-right": "270", "landscape-flipped": "180"}
+
+STABLE_S = 2.5          # orientation must hold this long before switching
+MIN_G = 7000            # in-plane gravity needed (raw units, ~16000 = 1 g); below this keep current (lying flat)
+DOMINANCE = 1.6         # the winning axis must exceed the other by this factor (hysteresis ~32 deg)
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def config():
+    try:
+        with open(CONFIG) as f: c = json.load(f)
+    except (OSError, ValueError): c = {}
+    mode = c.get("rotation", "auto")
+    return (mode if mode in MATRIX or mode == "auto" else "auto"), bool(c.get("rotation_swap_portrait", False))
+
+
+def run_wayland(args):
+    env = dict(os.environ, **WAYLAND)
+    return subprocess.run(["runuser", "-u", "kiosk", "--", "wlr-randr", *args], env=env,
+                          capture_output=True, text=True, timeout=10)
+
+
+def current_transform():
+    try:
+        out = run_wayland([]).stdout
+        for line in out.splitlines():
+            if line.strip().startswith("Transform:"): return line.split(":", 1)[1].strip()
+    except Exception:
+        pass
+    return None
+
+
+def set_touch(orient):
+    rule = f'ENV{{ID_INPUT_TOUCHSCREEN}}=="1", ATTRS{{name}}=="{TOUCH_NAME}", ENV{{LIBINPUT_CALIBRATION_MATRIX}}="{MATRIX[orient]}"\n'
+    try: old = open(RULE).read()
+    except OSError: old = ""
+    if old == rule:
+        return
+    with open(RULE + ".tmp", "w") as f: f.write(rule)
+    os.replace(RULE + ".tmp", RULE)
+    subprocess.run(["udevadm", "control", "--reload"], check=False)
+    # libinput reads the matrix when the device appears: re-probe the touch driver (about 2 s without touch)
+    try:
+        with open(f"{TOUCH_DRV}/unbind", "w") as f: f.write(TOUCH_I2C)
+        time.sleep(0.5)
+        with open(f"{TOUCH_DRV}/bind", "w") as f: f.write(TOUCH_I2C)
+    except OSError as e:
+        log("touch rebind failed:", e)
+
+
+def apply(orient):
+    log("orientation ->", orient)
+    set_touch(orient)
+    r = run_wayland(["--output", OUTPUT, "--transform", TRANSFORM[orient]])
+    if r.returncode != 0:
+        log("wlr-randr failed:", r.stderr.strip()); return False
+    os.makedirs(os.path.dirname(RUNFILE), exist_ok=True)
+    with open(RUNFILE + ".tmp", "w") as f: f.write(orient + "\n")
+    os.replace(RUNFILE + ".tmp", RUNFILE)
+    return True
+
+
+class Accel:
+    def __init__(self):
+        self.fd = self.ctl = None; self.v = [0, 0, 0]
+
+    def open(self):
+        try:
+            self.ctl = os.open("/dev/mma8452_daemon", os.O_RDWR)
+            fcntl.ioctl(self.ctl, 0x40026110, struct.pack("h", 200))   # GSENSOR_IOCTL_APP_SET_RATE (ms)
+            fcntl.ioctl(self.ctl, 0x6103)                               # GSENSOR_IOCTL_START
+            for d in glob.glob("/sys/class/input/event*"):
+                if open(d + "/device/name").read().strip() == "gsensor":
+                    self.fd = os.open("/dev/input/" + os.path.basename(d), os.O_RDONLY | os.O_NONBLOCK)
+            return self.fd is not None
+        except OSError as e:
+            log("accelerometer unavailable:", e); return False
+
+    def read(self, timeout):
+        if self.fd is None:
+            time.sleep(timeout); return
+        if select.select([self.fd], [], [], timeout)[0]:
+            data = os.read(self.fd, 24 * 64)
+            for i in range(0, len(data) - 23, 24):
+                _, _, t, c, val = struct.unpack_from("llHHi", data, i)
+                if t == 3 and c < 3: self.v[c] = val
+
+
+def classify(x, y, swap):
+    """x: + when upright landscape (measured), y: the other in-plane axis."""
+    if math.hypot(x, y) < MIN_G: return None
+    if abs(x) > DOMINANCE * abs(y): return "landscape" if x > 0 else "landscape-flipped"
+    if abs(y) > DOMINANCE * abs(x):
+        left = y > 0
+        if swap: left = not left
+        return "portrait-left" if left else "portrait-right"
+    return None
+
+
+def main():
+    acc = Accel(); have_acc = acc.open()
+    applied = None; cand, since = None, 0.0; last_check = 0.0
+    while True:
+        mode, swap = config()
+        acc.read(0.5)
+        now = time.time()
+        if mode == "auto" and have_acc:
+            c = classify(acc.v[0], acc.v[1], swap)
+            if c and c != cand: cand, since = c, now
+            want = cand if cand and now - since >= STABLE_S else (applied or "landscape")
+        else:
+            want = mode if mode != "auto" else "landscape"
+        if want != applied:
+            if apply(want): applied = want; last_check = now
+            else: time.sleep(5)
+        elif now - last_check > 30:   # cage restarts reset the output: re-assert
+            last_check = now
+            tr = current_transform()
+            if tr and tr != TRANSFORM[applied]:
+                log(f"output transform is {tr}, re-applying"); apply(applied)
+
+
+if __name__ == "__main__":
+    main()

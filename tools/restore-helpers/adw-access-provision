@@ -1,0 +1,86 @@
+#!/usr/bin/python3
+# adw-access-provision - added by the backup kit (2026-12-03).
+#
+# The backup image ships with no SSH key and no passwords. This reads
+# /boot/adw-access.txt (FAT boot partition, editable from Windows) on every boot and
+# applies whatever is filled in:
+#   ADMIN_SSH_KEY        one public key line, appended to /home/admin/.ssh/authorized_keys
+#   ADMIN_PASSWORD       console/sudo password for the "admin" user
+#   ADMIN_PAGE_PASSWORD  password for the admin web page on port 8080 (10+ characters)
+# Then it rewrites the file from the template, so no secret stays on the FAT partition.
+import datetime, os, pwd, re, subprocess, sys
+
+SRC = "/boot/adw-access.txt"
+TEMPLATE = "/usr/share/adw/adw-access.txt.template"
+AUTH = "/home/admin/.ssh/authorized_keys"
+
+
+def log(msg):
+    print(f"adw-access-provision: {msg}", flush=True)
+
+
+def parse(path):
+    cfg = {}
+    with open(path, encoding="utf-8-sig", errors="replace") as f:
+        for line in f:
+            m = re.match(r"^\s*([A-Z_]+)\s*=\s*(.*?)\s*$", line.rstrip("\r\n"))
+            if not m:
+                continue
+            v = m.group(2)
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1]
+            cfg[m.group(1)] = v
+    return cfg
+
+
+def main():
+    if not os.path.exists(SRC):
+        return 0
+    cfg = parse(SRC)
+    key = cfg.get("ADMIN_SSH_KEY", "").strip()
+    pw = cfg.get("ADMIN_PASSWORD", "")
+    web = cfg.get("ADMIN_PAGE_PASSWORD", "")
+    if not (key or pw or web):
+        log(f"nothing to apply in {SRC}")
+        return 0
+
+    done = []
+    if key:
+        r = subprocess.run(["ssh-keygen", "-l", "-f", "-"], input=key + "\n", text=True, capture_output=True)
+        if r.returncode != 0:
+            log("ADMIN_SSH_KEY is not a valid public key line; skipped")
+            done.append("ssh key INVALID, not added (it must be one line, e.g. the contents of id_ed25519.pub)")
+        else:
+            u = pwd.getpwnam("admin")
+            os.makedirs(os.path.dirname(AUTH), mode=0o700, exist_ok=True)
+            existing = open(AUTH).read().splitlines() if os.path.exists(AUTH) else []
+            if key not in existing:
+                with open(AUTH, "a") as f:
+                    f.write(key + "\n")
+            os.chmod(os.path.dirname(AUTH), 0o700); os.chmod(AUTH, 0o600)
+            os.chown(os.path.dirname(AUTH), u.pw_uid, u.pw_gid); os.chown(AUTH, u.pw_uid, u.pw_gid)
+            done.append("ssh key (" + r.stdout.split()[1] + ")")
+    if pw:
+        r = subprocess.run(["chpasswd"], input=f"admin:{pw}\n", text=True, capture_output=True)
+        done.append("console password" if r.returncode == 0 else "console password FAILED: " + r.stderr.strip())
+    if web:
+        if len(web) < 10:   # adminweb.py --set-password requires 10+
+            done.append("admin page password REFUSED (needs 10+ characters)")
+        else:
+            r = subprocess.run(["/usr/bin/python3", "/usr/local/lib/adw-kiosk/adminweb.py", "--set-password"],
+                               input=web + "\n", text=True, capture_output=True)
+            done.append("admin page password" if r.returncode == 0 else "admin page password FAILED: " + r.stderr.strip())
+            subprocess.run(["systemctl", "try-restart", "adw-admin.service"])
+
+    stamp = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    with open(TEMPLATE) as t, open(SRC + ".new", "w") as f:
+        f.write(t.read())
+        f.write(f"\n# Applied on {stamp}: {', '.join(done)}. Values removed from this file.\n")
+    os.replace(SRC + ".new", SRC)
+    os.sync()
+    log("applied: " + ", ".join(done))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

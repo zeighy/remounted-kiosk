@@ -1,0 +1,2 @@
+soc-thermal
+gpu-thermal

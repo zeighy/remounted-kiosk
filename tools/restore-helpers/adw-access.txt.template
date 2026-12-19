@@ -1,0 +1,18 @@
+# ADW kiosk - access setup (read on every boot by adw-access-provision)
+#
+# This image was restored from a backup that holds NO keys or passwords.
+# Fill in at least one of these, save, and boot the board. On boot the values are
+# applied and then removed from this file. Leave a line empty to skip it.
+#
+#   ADMIN_SSH_KEY        your public key, one line (e.g. the contents of id_ed25519.pub)
+#                        SSH accepts keys only, for the user "admin".
+#   ADMIN_PASSWORD       console + sudo password for "admin". With a keyboard on the
+#                        board, press Ctrl+Alt+F2 to get a login prompt.
+#   ADMIN_PAGE_PASSWORD  admin web page password, http://<board-ip>:8080 (10+ characters)
+#
+# Example:
+#   ADMIN_SSH_KEY="ssh-ed25519 AAAAC3Nza... me@laptop"
+
+ADMIN_SSH_KEY=""
+ADMIN_PASSWORD=""
+ADMIN_PAGE_PASSWORD=""

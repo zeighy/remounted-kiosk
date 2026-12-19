@@ -1,0 +1,23 @@
+{
+  "pages": [
+    {
+      "url": "file:///var/lib/adw-kiosk/setup.html",
+      "minutes": 60,
+      "zoom": 100
+    }
+  ],
+  "schedule": {
+    "enabled": true,
+    "off": "23:00",
+    "on": "07:00"
+  },
+  "brightness": 180,
+  "touch_wake_minutes": 5,
+  "idle_return_seconds": 120,
+  "nightly_browser_restart": "03:30",
+  "offline_slide_seconds": 15,
+  "cursor_park_seconds": 60,
+  "rotation": "auto",
+  "rotation_swap_portrait": false,
+  "volume": 50
+}

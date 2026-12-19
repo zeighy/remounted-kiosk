@@ -1,0 +1,69 @@
+From: ADW AD-C05 board bring-up
+Subject: [PATCH] Input: silead - tolerate NACK on the reset/control register
+
+The GSL3680 on the ADW AD-C05 NACKs writes to register 0xE0 while still
+acting on them; the vendor Android driver never checks those writes.
+
+---
+diff --git a/drivers/input/touchscreen/silead.c b/drivers/input/touchscreen/silead.c
+index 30e15b6..24299c7 100644
+--- a/drivers/input/touchscreen/silead.c
++++ b/drivers/input/touchscreen/silead.c
+@@ -312,12 +312,26 @@ static void silead_ts_read_data(struct i2c_client *client)
+ 	input_sync(input);
+ }
+ 
++/*
++ * Some GSL3680 parts NACK writes to the reset/control register while still acting on them
++ * (the vendor Android driver never checks these writes). Treat a NACK there as success.
++ */
++static int silead_write_ctrl(struct i2c_client *client, u8 val)
++{
++	int error = i2c_smbus_write_byte_data(client, SILEAD_REG_RESET, val);
++
++	if (error == -ENXIO || error == -EREMOTEIO) {
++		dev_dbg(&client->dev, "ignoring NACK on ctrl write 0x%02x\n", val);
++		return 0;
++	}
++	return error;
++}
++
+ static int silead_ts_init(struct i2c_client *client)
+ {
+ 	int error;
+ 
+-	error = i2c_smbus_write_byte_data(client, SILEAD_REG_RESET,
+-					  SILEAD_CMD_RESET);
++	error = silead_write_ctrl(client, SILEAD_CMD_RESET);
+ 	if (error)
+ 		goto i2c_write_err;
+ 	usleep_range(SILEAD_CMD_SLEEP_MIN, SILEAD_CMD_SLEEP_MAX);
+@@ -334,8 +348,7 @@ static int silead_ts_init(struct i2c_client *client)
+ 		goto i2c_write_err;
+ 	usleep_range(SILEAD_CMD_SLEEP_MIN, SILEAD_CMD_SLEEP_MAX);
+ 
+-	error = i2c_smbus_write_byte_data(client, SILEAD_REG_RESET,
+-					  SILEAD_CMD_START);
++	error = silead_write_ctrl(client, SILEAD_CMD_START);
+ 	if (error)
+ 		goto i2c_write_err;
+ 	usleep_range(SILEAD_CMD_SLEEP_MIN, SILEAD_CMD_SLEEP_MAX);
+@@ -351,8 +364,7 @@ static int silead_ts_reset(struct i2c_client *client)
+ {
+ 	int error;
+ 
+-	error = i2c_smbus_write_byte_data(client, SILEAD_REG_RESET,
+-					  SILEAD_CMD_RESET);
++	error = silead_write_ctrl(client, SILEAD_CMD_RESET);
+ 	if (error)
+ 		goto i2c_write_err;
+ 	usleep_range(SILEAD_CMD_SLEEP_MIN, SILEAD_CMD_SLEEP_MAX);
+@@ -380,7 +392,7 @@ static int silead_ts_startup(struct i2c_client *client)
+ {
+ 	int error;
+ 
+-	error = i2c_smbus_write_byte_data(client, SILEAD_REG_RESET, 0x00);
++	error = silead_write_ctrl(client, 0x00);
+ 	if (error) {
+ 		dev_err(&client->dev, "Startup error %d\n", error);
+ 		return error;

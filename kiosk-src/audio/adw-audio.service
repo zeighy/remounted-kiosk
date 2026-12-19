@@ -1,0 +1,13 @@
+[Unit]
+Description=ADW speaker output (codec route, volume, built-in speaker follows the headphone jack)
+After=sound.target alsa-restore.service
+Wants=sound.target
+
+[Service]
+ExecStartPre=/usr/local/sbin/adw-audio-setup
+ExecStart=/usr/bin/python3 /usr/local/sbin/adw-audio-jack
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

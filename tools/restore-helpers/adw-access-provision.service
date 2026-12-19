@@ -1,0 +1,14 @@
+# Added by the backup kit (2026-12-03): applies /boot/adw-access.txt.
+[Unit]
+Description=Apply admin SSH key and passwords from /boot/adw-access.txt
+After=local-fs.target boot.mount
+Before=ssh.service adw-admin.service
+ConditionPathExists=/boot/adw-access.txt
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/adw-access-provision
+RemainAfterExit=no
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+#!/bin/sh
+# Speaker output on the ADW AD-C05: the speaker amplifier is fed from the RK809 codec's headphone/line
+# output (not its class-D speaker output) and is enabled by GPIO3_A7 (Android's "headset_switch_gpio").
+# Measured 2026-11-16. The amplifier pin itself is held high by adw-audio.service.
+# Volume: "volume" (0-100) in /etc/adw-kiosk/kiosk.json (admin page), default 50 (perceptual scale; ~-18 dB).
+CARD=rockchiprk809
+VOL=$(jq -r '.volume // 50' /etc/adw-kiosk/kiosk.json 2>/dev/null)
+case "$VOL" in ''|*[!0-9]*) VOL=50;; esac
+[ "$VOL" -gt 100 ] && VOL=100
+amixer -q -c $CARD cset name='Playback Path' HP
+amixer -q -c $CARD sset 'HP Output Gain' 2
+amixer -q -M -c $CARD sset DAC "${VOL}%"   # -M: perceptual (mapped) scale

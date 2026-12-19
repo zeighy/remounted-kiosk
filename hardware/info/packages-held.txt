@@ -1,0 +1,3 @@
+linux-dtb-vendor-rk35xx
+linux-image-vendor-rk35xx
+linux-u-boot-adw-ad-c05-vendor

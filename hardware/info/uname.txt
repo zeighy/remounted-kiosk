@@ -1,0 +1,1 @@
+Linux adw-kiosk 6.1.172-vendor-rk35xx #1 SMP Sun Nov 15 05:44:38 UTC 2026 aarch64 GNU/Linux

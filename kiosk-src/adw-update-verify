@@ -1,0 +1,75 @@
+#!/bin/bash
+# adw-update-verify: runs at every boot.
+#  - Deletes the broken root left behind by a previous rollback (never the running/default one).
+#  - If an update is pending verification, waits up to 5 minutes for the kiosk to be healthy; if it
+#    never is, makes the pre-update snapshot the default root, records a backoff and reboots.
+# A rolled-back system has no pending-verify marker (it predates it), so this cannot loop.
+# Usage: adw-update-verify [--check-only]
+set -uo pipefail
+STATE=/var/lib/adw-update; TOP=/run/adw-btrfs
+BACKOFF_DAYS=(0 3 7)   # after the 1st / 2nd consecutive rollback; the 3rd pauses updates
+log() { echo "adw-update-verify: $*"; }
+
+healthy() {
+	systemctl -q is-active adw-kiosk.service adw-kioskd.service || return 1
+	curl -fsS -m 5 http://127.0.0.1:9222/json/version >/dev/null || return 1          # browser up
+	local age=$(( $(date +%s) - $(stat -c %Y /run/adw-kiosk/state.json 2>/dev/null || echo 0) ))
+	[ "$age" -lt 30 ] || return 1                                                        # controller alive
+	return 0
+}
+
+if [ "${1:-}" = "--check-only" ]; then healthy && { log "healthy"; exit 0; } || { log "NOT healthy"; exit 1; }; fi
+
+dev=$(findmnt -no SOURCE / | sed 's/\[.*//')
+mkdir -p "$TOP"; mountpoint -q "$TOP" || mount -o subvolid=5 "$dev" "$TOP" || { log "cannot mount btrfs top level"; exit 1; }
+trap 'mountpoint -q "$TOP" && umount "$TOP"' EXIT
+SF="$TOP/adw-update-state"
+state_get() { grep -s "^$1=" "$SF" | tail -n1 | cut -d= -f2-; }
+state_set() { touch "$SF"; sed -i "/^$1=/d" "$SF"; echo "$1=$2" >> "$SF"; }
+cur=$(btrfs subvolume show / | head -n1)
+
+# 1) clean up the root abandoned by a rollback (only once we are running from something else)
+ab=$(state_get abandoned)
+if [ -n "$ab" ] && [ "$ab" != "$cur" ]; then
+	defid=$(btrfs subvolume get-default "$TOP" | awk '{print $2}')
+	abid=$(btrfs subvolume show "$TOP/$ab" 2>/dev/null | awk '/Subvolume ID:/ {print $3}')
+	if [ -z "$abid" ]; then state_set abandoned ""                                    # already gone
+	elif [ "$abid" != "$defid" ] && [ "$abid" != 5 ]; then
+		btrfs subvolume delete "$TOP/$ab" >/dev/null && { log "deleted broken root $ab"; state_set abandoned ""; }
+	fi
+fi
+
+# 2) verify a fresh update
+[ -f "$STATE/pending-verify" ] || exit 0
+snap=$(cat "$STATE/pending-verify")
+log "verifying update (rollback target: $snap)"
+for i in $(seq 1 30); do
+	if healthy; then
+		rm -f "$STATE/pending-verify"; echo "$(date -Is) ok $snap" >> "$STATE/history"
+		state_set fails 0; state_set until 0
+		log "kiosk healthy after update: keeping it"; exit 0
+	fi
+	sleep 10
+done
+
+log "kiosk NOT healthy 5 min after update: rolling back to $snap"
+echo "$(date -Is) ROLLBACK $snap" >> "$STATE/history"
+id=$(btrfs subvolume show "$TOP/$snap" | awk '/Subvolume ID:/ {print $3}')
+[ -n "$id" ] || { log "snapshot $snap not found; cannot roll back"; exit 1; }
+[ -f "$TOP/$snap.boot.tar" ] && tar -C /boot -xf "$TOP/$snap.boot.tar"
+btrfs subvolume set-default "$id" "$TOP" || { log "set-default failed; not rebooting"; exit 1; }
+log "default subvolume is now $snap (id $id)"
+
+# backoff, kept in the top level so it survives the rollback
+fails=$(state_get fails); fails=$(( ${fails:-0} + 1 ))
+state_set fails "$fails"; state_set abandoned "$cur"
+if [ "$fails" -ge 3 ]; then what="automatic updates PAUSED (sudo adw-update --resume)"
+else
+	until=$(( $(date +%s) + ${BACKOFF_DAYS[$fails]} * 86400 )); state_set until "$until"
+	what="next update attempt after $(date -d @"$until" '+%F %R')"
+fi
+# the history file above lives in the system being abandoned; keep a copy that survives the rollback
+echo "$(date -Is) ROLLBACK to $snap (kiosk unhealthy after update; rollback #$fails in a row; $what)" >> /boot/adw-rollback.log
+log "$what"
+umount "$TOP"; sync
+systemctl reboot

@@ -1,0 +1,4 @@
+Data, single: total=6.73GiB, used=5.82GiB
+System, DUP: total=8.00MiB, used=16.00KiB
+Metadata, DUP: total=256.00MiB, used=138.12MiB
+GlobalReserve, single: total=12.36MiB, used=0.00B

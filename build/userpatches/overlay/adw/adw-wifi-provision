@@ -1,0 +1,74 @@
+#!/bin/bash
+# Reads Wi-Fi settings from the FAT boot partition (editable from Windows) and turns them into a
+# root-only NetworkManager connection, then blanks the plain-text password in the boot file.
+set -u
+SRC=/boot/adw-wifi.txt
+DST=/etc/NetworkManager/system-connections/adw-wifi.nmconnection
+TEMPLATE=/usr/share/adw/adw-wifi.txt.template
+
+[ -f "$SRC" ] || exit 0
+
+# Parse KEY=VALUE lines without executing the file; tolerate Windows line endings and quotes.
+get() {
+	sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" "$SRC" | tr -d '\r' | tail -n1 |
+		sed -e 's/^"\(.*\)"[[:space:]]*$/\1/' -e "s/^'\(.*\)'[[:space:]]*$/\1/"
+}
+SSID="$(get WIFI_SSID)"
+PASS="$(get WIFI_PASSWORD)"
+
+if [ -z "$SSID" ]; then
+	echo "adw-wifi-provision: no WIFI_SSID set in $SRC, nothing to do"
+	exit 0
+fi
+if [ -n "$PASS" ] && { [ "${#PASS}" -lt 8 ] || [ "${#PASS}" -gt 63 ]; }; then
+	echo "adw-wifi-provision: WIFI_PASSWORD must be 8-63 characters for WPA2-Personal; leaving file untouched"
+	exit 1
+fi
+
+# NetworkManager keyfile (GKeyFile) string values: escape backslashes, and leading/trailing
+# spaces as \s so they are not trimmed. ';' must NOT be escaped in a plain string value.
+esc() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/^ /\\s/' -e 's/ $/\\s/'; }
+
+umask 077
+install -d -m 0700 /etc/NetworkManager/system-connections
+{
+	echo "[connection]"
+	echo "id=adw-wifi"
+	echo "type=wifi"
+	echo "autoconnect=true"
+	echo "autoconnect-retries=0"
+	echo
+	echo "[wifi]"
+	echo "mode=infrastructure"
+	echo "ssid=$(esc "$SSID")"
+	echo "band=bg"
+	echo "powersave=2"
+	if [ -n "$PASS" ]; then
+		echo
+		echo "[wifi-security]"
+		echo "key-mgmt=wpa-psk"
+		echo "psk=$(esc "$PASS")"
+	fi
+	echo
+	echo "[ipv4]"
+	echo "method=auto"
+	echo
+	echo "[ipv6]"
+	echo "method=auto"
+} > "$DST.tmp"
+chmod 0600 "$DST.tmp"
+mv -f "$DST.tmp" "$DST"
+
+# Remove the plain-text password from the boot partition, keep the SSID for reference.
+{
+	cat "$TEMPLATE"
+	echo
+	echo "# Applied on $(date -Iseconds) for SSID: $SSID (password removed from this file)."
+} > "$SRC.new" && mv -f "$SRC.new" "$SRC"
+sync
+
+echo "adw-wifi-provision: created NetworkManager connection for SSID '$SSID'"
+if systemctl is-active --quiet NetworkManager; then
+	nmcli connection reload && nmcli connection up adw-wifi || true
+fi
+exit 0

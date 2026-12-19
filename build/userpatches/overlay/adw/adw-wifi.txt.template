@@ -1,0 +1,12 @@
+# ADW kiosk - Wi-Fi setup
+#
+# Fill in your 2.4 GHz network (WPA2-Personal) below, save, and boot the board.
+# On boot the settings are moved into the system, and the password is removed from this file.
+# To change Wi-Fi later, edit this file again (or use the admin page).
+#
+# Example:
+#   WIFI_SSID="MyHome-2.4G"
+#   WIFI_PASSWORD="my wifi password"
+
+WIFI_SSID=""
+WIFI_PASSWORD=""

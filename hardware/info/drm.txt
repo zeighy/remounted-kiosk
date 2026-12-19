@@ -1,0 +1,14 @@
+total 0
+lrwxrwxrwx 1 root root    0 Dec  3 21:36 card0 -> ../../devices/platform/fde40000.npu/drm/card0
+lrwxrwxrwx 1 root root    0 Dec  3 21:36 card1 -> ../../devices/platform/display-subsystem/drm/card1
+lrwxrwxrwx 1 root root    0 Dec  3 21:36 card1-eDP-1 -> ../../devices/platform/display-subsystem/drm/card1/card1-eDP-1
+lrwxrwxrwx 1 root root    0 Dec  3 21:36 card1-HDMI-A-1 -> ../../devices/platform/display-subsystem/drm/card1/card1-HDMI-A-1
+lrwxrwxrwx 1 root root    0 Dec  3 21:36 card1-Writeback-1 -> ../../devices/platform/display-subsystem/drm/card1/card1-Writeback-1
+lrwxrwxrwx 1 root root    0 Dec  3 21:36 card2 -> ../../devices/platform/fde60000.gpu/drm/card2
+lrwxrwxrwx 1 root root    0 Dec  3 21:36 renderD128 -> ../../devices/platform/fde40000.npu/drm/renderD128
+lrwxrwxrwx 1 root root    0 Dec  3 21:36 renderD129 -> ../../devices/platform/display-subsystem/drm/renderD129
+lrwxrwxrwx 1 root root    0 Dec  3 21:36 renderD130 -> ../../devices/platform/fde60000.gpu/drm/renderD130
+-r--r--r-- 1 root root 4096 Dec  3 21:36 version
+/sys/class/drm/card1-eDP-1 connected 1920x1080
+/sys/class/drm/card1-HDMI-A-1 disconnected 
+/sys/class/drm/card1-Writeback-1 unknown 

@@ -1,0 +1,7 @@
+NAME          SIZE TYPE FSTYPE LABEL      UUID                                 PARTUUID                             MOUNTPOINTS
+mmcblk0      28.9G disk                                                                                             
+├─mmcblk0p1   512M part vfat   armbi_boot 475A-3869                            6f8d9f16-f2df-488e-9ca0-9523143d47cf /boot
+└─mmcblk0p2  28.4G part btrfs  armbi_root dd43ea4b-0d8d-4985-92f7-88aea1ce2b4d 8bd22cba-166b-47ae-98b9-3219d9a1b47c /run/adwbak/top
+                                                                                                                    /
+mmcblk0boot0    4M disk                                                                                             
+mmcblk0boot1    4M disk                                                                                             

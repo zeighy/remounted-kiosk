@@ -1,0 +1,13 @@
+[Unit]
+Description=Apply Wi-Fi settings from /boot/adw-wifi.txt
+After=local-fs.target boot.mount
+Before=NetworkManager.service
+ConditionPathExists=/boot/adw-wifi.txt
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/adw-wifi-provision
+RemainAfterExit=no
+
+[Install]
+WantedBy=multi-user.target

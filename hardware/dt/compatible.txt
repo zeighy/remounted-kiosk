@@ -1,0 +1,2 @@
+adw,ad-c05
+rockchip,rk3566

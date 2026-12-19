@@ -1,0 +1,27 @@
+# Vendor-derived files extracted from a stock Android image. Never commit these.
+/local/
+
+# Armbian build secrets and build output.
+build/userpatches/overlay/adw/admin_*
+userpatches/overlay/adw/admin_*
+output/
+
+# Private full-disk/rootfs backups and backup-only restore/checksum files.
+# (Contain non-redistributable vendor blobs and personal backup metadata.)
+image/
+rootfs/
+RESTORE.md
+SHA256SUMS
+
+# Installed kiosk snapshot (duplicates kiosk-src/ and contains board-specific
+# fstab UUIDs, compiled adw-fbsplash, and private servmon-agent).
+kiosk-layer/
+
+# Non-redistributable vendor firmware, compiled kernel/U-Boot blobs,
+# held .deb packages, and decompiled vendor device trees.
+hardware/firmware/
+hardware/debs/
+hardware/raw/
+hardware/modules/*.ko*
+hardware/dt/*.dtb
+hardware/dt/*.dts

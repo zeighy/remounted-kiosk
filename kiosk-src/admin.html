@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiosk Admin</title>
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--fg:#1d2330;--muted:#677084;--line:#dde1e8;--accent:#2f6fde;--accent-fg:#fff;--ok:#1f8a4c;--warn:#b7791f;--bad:#c53030;--input:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--fg:#e6e9ef;--muted:#98a1b3;--line:#2e343e;--accent:#5b8ef0;--accent-fg:#0d1117;--ok:#4ac27c;--warn:#e0a84a;--bad:#f06a6a;--input:#151920}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;font-weight:600}
+header .dot{width:10px;height:10px;border-radius:50%;background:var(--muted)}
+header .sp{flex:1}
+nav{display:flex;gap:4px;padding:8px 16px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{background:none;border:0;color:var(--muted);padding:8px 12px;border-radius:8px;font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--bg);color:var(--fg);font-weight:600}
+main{max-width:980px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.card h2{font-size:15px;margin:0 0 12px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kv{background:var(--bg);border-radius:8px;padding:10px 12px}
+.kv .k{font-size:12px;color:var(--muted)}.kv .v{font-weight:600;word-break:break-word}
+button.b,label.b{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+button.b.p{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
+button.b.d{color:var(--bad)}
+button.b:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+input,select{font:inherit;color:var(--fg);background:var(--input);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input[type=checkbox]{width:18px;height:18px}
+.shot{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;object-fit:contain;display:block}
+.pages .pg{display:grid;grid-template-columns:28px 1fr 80px 80px auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.pages .pg:last-child{border-bottom:0}
+.pg .n{color:var(--muted);text-align:center}
+.pages .hd{font-size:12px;color:var(--muted);padding-bottom:4px}
+.pg .acts{display:flex;gap:4px}.pg .acts button{padding:6px 9px}
+.pg.cur .n{color:var(--accent);font-weight:700}
+.form{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:10px 16px;align-items:center}
+.hint{color:var(--muted);font-size:13px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.ph{position:relative;border-radius:8px;overflow:hidden;background:var(--bg);aspect-ratio:16/9}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:4px;right:4px;border:0;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;padding:3px 7px;cursor:pointer;font-size:13px}
+.ph span{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+pre{background:var(--bg);border-radius:8px;padding:12px;overflow:auto;font-size:12.5px;margin:0;white-space:pre-wrap}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;background:var(--bg)}
+.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}.pill.bad{color:var(--bad)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:9}
+#toast.show{opacity:1}
+#login{max-width:340px;margin:12vh auto;padding:0 16px}
+#login .card{display:grid;gap:12px}
+@media (max-width:620px){.form{grid-template-columns:1fr}.pages .pg{grid-template-columns:22px 1fr 64px 64px}.pg .acts{grid-column:2/5}}
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <div class="card">
+    <h2>Kiosk admin</h2>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="b p" id="loginBtn">Sign in</button>
+    <div class="hint" id="loginMsg"></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+<header><span class="dot" id="dot"></span><h1 id="title">Kiosk</h1><span class="sp"></span><button class="b" id="logout">Sign out</button></header>
+<nav id="tabs">
+  <button data-t="status" class="on">Status</button><button data-t="pages">Pages</button><button data-t="schedule">Schedule</button>
+  <button data-t="photos">Offline photos</button><button data-t="system">System</button>
+</nav>
+<main>
+<section id="t-status" class="on">
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">On screen now</h2><span class="hint" id="shotTime"></span></div>
+    <img class="shot" id="shot" alt="Screenshot of the kiosk display">
+    <div class="row" style="margin-top:12px">
+      <button class="b" data-cmd="prev">◀ Previous</button><button class="b" data-cmd="next">Next ▶</button>
+      <button class="b" data-cmd="reload">Reload page</button><button class="b" data-cmd="wake">Wake screen</button>
+      <button class="b" id="shotBtn">Refresh screenshot</button>
+    </div>
+  </div>
+  <div class="card"><h2>Kiosk</h2><div class="grid" id="kioskInfo"></div></div>
+</section>
+
+<section id="t-pages">
+  <div class="card">
+    <h2>Rotation</h2>
+    <div class="pages" id="pageList"></div>
+    <div class="row" style="margin-top:12px"><button class="b" id="addPage">+ Add page</button><span class="sp" style="flex:1"></span><button class="b p" data-save>Save</button></div>
+    <p class="hint">Pages show in this order, each for its number of minutes. Zoom works like Ctrl + in a browser (125 = 125%). Changes apply right after saving (the rotation restarts from page 1). “Show” jumps to that page now.</p>
+  </div>
+</section>
+
+<section id="t-schedule">
+  <div class="card">
+    <h2>Screen schedule</h2>
+    <div class="form">
+      <label for="sEn">Turn the screen off at night</label><div><input type="checkbox" id="sEn"></div>
+      <label for="sOff">Screen off at</label><input type="time" id="sOff">
+      <label for="sOn">Screen on at</label><input type="time" id="sOn">
+      <label for="vol">Speaker volume</label><div class="row"><input type="range" id="vol" min="0" max="100" style="flex:1"><span id="volV" class="hint"></span><button class="b" id="volTest" type="button">Test sound</button></div>
+      <label for="rot">Screen orientation</label><select id="rot">
+        <option value="auto">Automatic (follows how the screen is standing)</option>
+        <option value="landscape">Landscape</option>
+        <option value="portrait-left">Portrait (top of picture on the left edge)</option>
+        <option value="portrait-right">Portrait (top of picture on the right edge)</option>
+        <option value="landscape-flipped">Landscape, upside down</option></select>
+      <label for="rotSwap">Automatic picks the wrong portrait direction</label><div><input type="checkbox" id="rotSwap"> <span class="hint">tick to swap the two portrait directions</span></div>
+      <label for="bri">Backlight brightness</label><div class="row"><input type="range" id="bri" min="1" max="255" style="flex:1"><span id="briV" class="hint"></span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Touch &amp; behaviour</h2>
+    <div class="form">
+      <label for="wake">Touch at night wakes the screen for (minutes)</label><input type="number" id="wake" min="1" max="120">
+      <label for="idle">Return to rotation after no touch for (seconds)</label><input type="number" id="idle" min="10" max="3600">
+      <label for="slide">Offline photo slideshow: seconds per photo</label><input type="number" id="slide" min="3" max="600">
+      <label for="nightly">Nightly browser restart (while screen is off)</label><input type="time" id="nightly">
+      <label for="park">Move the mouse pointer out of sight after no input for (seconds)</label><input type="number" id="park" min="5" max="3600">
+    </div>
+    <div class="row" style="margin-top:14px;justify-content:flex-end"><button class="b p" data-save>Save</button></div>
+  </div>
+</section>
+
+<section id="t-photos">
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Offline slideshow photos <span class="hint" id="phCount"></span></h2>
+      <label class="b p">Upload photos<input type="file" id="phFile" accept="image/*" multiple hidden></label></div>
+    <p class="hint">Shown full screen when the internet is down. Uploads are scaled in your browser to fill 1920×1080 (no distortion; wide photos pan slowly).</p>
+    <div class="hint" id="phProg"></div>
+    <div class="photos" id="phList"></div>
+  </div>
+</section>
+
+<section id="t-system">
+  <div class="card"><h2>System</h2><div class="grid" id="sysInfo"></div></div>
+  <div class="card"><h2>Automatic updates</h2><pre id="updInfo"></pre>
+    <div class="row" style="margin-top:12px"><button class="b" id="resumeBtn">Clear update backoff / pause</button></div>
+    <p class="hint">Security updates install nightly in the screen-off window, after a snapshot; if the kiosk is unhealthy afterwards it rolls back on its own and waits 3, then 7 days, then pauses.</p></div>
+  <div class="card"><h2>Controller log</h2><pre id="logs" style="max-height:320px"></pre><div class="row" style="margin-top:10px"><button class="b" id="logsBtn">Refresh log</button></div></div>
+  <div class="card"><h2>Actions</h2><div class="row">
+    <button class="b" id="rbBrowser">Restart browser</button><button class="b d" id="rbBoard">Reboot board</button></div></div>
+  <div class="card"><h2>Admin password</h2><div class="form">
+    <label for="pwOld">Current password</label><input type="password" id="pwOld" autocomplete="current-password">
+    <label for="pwNew">New password (10+ characters)</label><input type="password" id="pwNew" autocomplete="new-password"></div>
+    <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="b p" id="pwBtn">Change password</button></div></div>
+</section>
+</main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let cfg = null, st = null;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),3000); }
+async function api(path, opt={}){
+  opt.headers = Object.assign({"X-ADW":"1"}, opt.json!==undefined ? {"Content-Type":"application/json"} : {}, opt.headers||{});
+  if (opt.json!==undefined){ opt.body = JSON.stringify(opt.json); opt.method = opt.method||"POST"; }
+  const r = await fetch(path, opt);
+  if (r.status===401){ showLogin(); throw new Error("login required"); }
+  const ct = r.headers.get("Content-Type")||"";
+  const d = ct.includes("json") ? await r.json() : await r.blob();
+  if (!r.ok) throw new Error(d.error||r.statusText);
+  return d;
+}
+function showLogin(){ $("#app").hidden=true; $("#login").hidden=false; $("#pw").focus(); }
+async function login(){
+  $("#loginMsg").textContent="";
+  try{ await api("/api/login",{json:{password:$("#pw").value}}); $("#pw").value=""; start(); }
+  catch(e){ $("#loginMsg").textContent=e.message; }
+}
+$("#loginBtn").onclick=login; $("#pw").onkeydown=e=>{ if(e.key==="Enter") login(); };
+$("#logout").onclick=async()=>{ await api("/api/logout",{json:{}}).catch(()=>{}); showLogin(); };
+
+$$("#tabs button").forEach(b=>b.onclick=()=>{
+  $$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  $$("main section").forEach(s=>s.classList.toggle("on",s.id==="t-"+b.dataset.t));
+  if(b.dataset.t==="photos") loadPhotos();
+  if(b.dataset.t==="system") loadLogs();
+  try{ localStorage.setItem("adw-tab",b.dataset.t); }catch(e){}
+});
+
+const fmtDur = s => { s=Math.max(0,Math.round(s)); const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+  return d?`${d}d ${h}h`:h?`${h}h ${m}m`:m?`${m}m ${s%60}s`:`${s}s`; };
+const kv = (k,v) => `<div class="kv"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`;
+const modeName = {rotation:"Rotating pages", interactive:"Paused (someone is using it)", offline:"Offline: photo slideshow", off:"Screen off (schedule)", start:"Starting"};
+
+async function refreshStatus(){
+  try{ st = await api("/api/status"); }catch(e){ return; }
+  const k=st.kiosk||{}, s=st.system, now=Date.now()/1000;
+  const healthy = st.kiosk_age!==null && st.kiosk_age<30 && s.services["adw-kiosk"]==="active" && s.services["adw-kioskd"]==="active";
+  $("#dot").style.background = healthy ? "var(--ok)" : "var(--bad)";
+  $("#title").textContent = s.hostname;
+  const pi = (k.page_index??0), pages = (cfg&&cfg.pages)||[];
+  let showing = k.showing||"—"; if(showing.startsWith("data:")) showing="(blank: screen off)"; if(showing.startsWith("file:")) showing="Offline photo slideshow";
+  $("#kioskInfo").innerHTML =
+    kv("State", `<span class="pill ${healthy?"ok":"bad"}">${healthy?"healthy":"not responding"}</span> ${esc(modeName[k.mode]||k.mode)}`) +
+    kv("Screen", (k.screen_on ? "On" : "Off") + " · " + esc({"landscape":"landscape","portrait-left":"portrait","portrait-right":"portrait","landscape-flipped":"landscape (upside down)"}[st.rotation]||st.rotation)) +
+    kv("Showing", esc(showing)) +
+    kv("Page", pages.length ? `${pi+1} of ${pages.length}` : "—") +
+    kv("Next page in", k.mode==="rotation" && k.slot_ends>now ? fmtDur(k.slot_ends-now) : "—") +
+    kv("Internet", k.offline ? `<span class="pill bad">offline</span>` : `<span class="pill ok">online</span>`) +
+    storageKv(st.storage, true);
+  const svc = Object.entries(s.services).map(([n,v])=>`${esc(n)}: <span class="pill ${v==="active"?"ok":"bad"}">${esc(v)}</span>`).join("<br>");
+  $("#sysInfo").innerHTML =
+    kv("Uptime", fmtDur(s.uptime_s)) + kv("Load", esc(s.load.join(" "))) +
+    kv("Memory", `${s.mem_used_mb} / ${s.mem_total_mb} MB`) + kv("Storage", `${s.disk_used_gb} / ${s.disk_total_gb} GB`) +
+    kv("Temperature", s.temp_c!==null ? `${s.temp_c} °C` : "—") +
+    kv("Wi-Fi", s.wifi ? `${esc(s.wifi.ssid)} (${esc(s.wifi.signal)}%)` : "not connected") +
+    kv("Addresses", s.ips.map(l=>esc(l.replace(/\s+/g," "))).join("<br>")) + kv("Services", svc) +
+    kv("Kernel", esc(s.kernel)) + kv("Next update run", esc(s.next_update||"—")) + storageKv(st.storage, false);
+  $("#updInfo").textContent = st.updates;
+  $("#bri").max = s.max_brightness;
+  $$("#pageList .pg:not(.hd)").forEach((el,i)=>el.classList.toggle("cur", i===k.page_index));   // don't re-render: keeps unsaved edits/focus
+}
+
+function storageKv(sto, short){
+  const e = (sto && sto.disks || []).find(d=>d.type==="MMC");
+  if(!e) return kv("eMMC health", "not checked yet");
+  const cls = e.status==="ok" ? "ok" : e.status==="warning" ? "warn" : "bad";
+  const label = e.status==="ok" ? "Normal" : e.status==="warning" ? "Warning" : "Replace soon";
+  let v = `<span class="pill ${cls}">${label}</span> wear ${esc(e.life_a)}`;
+  if(!short) v += `<br><span class="hint">${esc(e.model)} ${e.size_gb} GB · type B ${esc(e.life_b)} · spare blocks ${esc(e.pre_eol)} · ${e.holds_root?"system disk":"not the system disk"} · checked ${esc((sto.time||"").slice(0,16).replace("T"," "))}</span>`;
+  return kv("eMMC health", v);
+}
+
+let shotUrl=null;
+async function refreshShot(){
+  try{ const b = await api("/api/screenshot"); if(shotUrl) URL.revokeObjectURL(shotUrl); shotUrl=URL.createObjectURL(b); $("#shot").src=shotUrl;
+    $("#shotTime").textContent = "updated " + new Date().toLocaleTimeString(); }
+  catch(e){ $("#shotTime").textContent = e.message; }
+}
+$("#shotBtn").onclick=refreshShot;
+$$("[data-cmd]").forEach(b=>b.onclick=async()=>{ try{ await api("/api/cmd",{json:{cmd:b.dataset.cmd}}); toast("Sent: "+b.textContent.trim()); setTimeout(()=>{refreshStatus();refreshShot();},3500);}catch(e){toast(e.message);} });
+
+// ---- pages
+function renderPages(){
+  if(!cfg) return;
+  const cur = st && st.kiosk ? st.kiosk.page_index : -1;
+  $("#pageList").innerHTML = `<div class="pg hd"><span></span><span>Address</span><span>Minutes</span><span>Zoom %</span><span></span></div>` + cfg.pages.map((p,i)=>`<div class="pg${i===cur?" cur":""}">
+    <span class="n">${i+1}</span>
+    <input data-i="${i}" data-f="url" value="${esc(p.url)}" placeholder="https://…" aria-label="Page ${i+1} address">
+    <input data-i="${i}" data-f="minutes" type="number" min="0.5" step="0.5" value="${esc(p.minutes)}" aria-label="Minutes" title="minutes">
+    <input data-i="${i}" data-f="zoom" type="number" min="50" max="300" step="5" value="${esc(p.zoom||100)}" aria-label="Zoom percent" title="zoom %">
+    <span class="acts"><button class="b" data-up="${i}" title="Move up">↑</button><button class="b" data-dn="${i}" title="Move down">↓</button>
+    <button class="b" data-show="${i}">Show</button><button class="b d" data-rm="${i}" title="Remove">✕</button></span></div>`).join("");
+}
+$("#pageList").addEventListener("input",e=>{ const t=e.target; if(t.dataset.i===undefined) return;
+  cfg.pages[+t.dataset.i][t.dataset.f] = t.dataset.f==="url" ? t.value.trim() : parseFloat(t.value); });
+$("#pageList").addEventListener("click",async e=>{ const d=e.target.dataset, P=cfg.pages;
+  if(d.up!==undefined && +d.up>0){ [P[+d.up-1],P[+d.up]]=[P[+d.up],P[+d.up-1]]; renderPages(); }
+  if(d.dn!==undefined && +d.dn<P.length-1){ [P[+d.dn+1],P[+d.dn]]=[P[+d.dn],P[+d.dn+1]]; renderPages(); }
+  if(d.rm!==undefined){ if(P.length<2) return toast("Keep at least one page"); if(confirm("Remove this page?")){ P.splice(+d.rm,1); renderPages(); } }
+  if(d.show!==undefined){ try{ await api("/api/cmd",{json:{cmd:"page:"+d.show}}); toast("Showing page "+(+d.show+1)+" (save first if you changed it)"); setTimeout(refreshShot,5000);}catch(err){toast(err.message);} }
+});
+$("#addPage").onclick=()=>{ cfg.pages.push({url:"https://",minutes:10,zoom:100}); renderPages(); $$("#pageList input[data-f=url]").pop().focus(); };
+
+// ---- schedule form
+function fillForm(){
+  $("#sEn").checked = !!cfg.schedule.enabled; $("#sOff").value=cfg.schedule.off; $("#sOn").value=cfg.schedule.on;
+  $("#vol").value=(cfg.volume??50); $("#volV").textContent=$("#vol").value+"%";
+  $("#rot").value=cfg.rotation||"auto"; $("#rotSwap").checked=!!cfg.rotation_swap_portrait;
+  $("#bri").value=cfg.brightness; $("#briV").textContent=briPct(cfg.brightness);
+  $("#wake").value=cfg.touch_wake_minutes; $("#idle").value=cfg.idle_return_seconds; $("#slide").value=cfg.offline_slide_seconds;
+  $("#nightly").value=cfg.nightly_browser_restart||""; $("#park").value=cfg.cursor_park_seconds||60;
+}
+const briPct=v=>Math.round(v*100/(+$("#bri").max||255))+"%";
+$("#vol").oninput=()=>$("#volV").textContent=$("#vol").value+"%";
+$("#volTest").onclick=async()=>{ try{ await api("/api/action",{json:{action:"test-sound"}}); toast("Playing a test chime (save first to hear a new volume)"); }catch(e){toast(e.message);} };
+$("#bri").oninput=()=>$("#briV").textContent=briPct($("#bri").value);
+async function save(){
+  const c = Object.assign({}, cfg, {
+    schedule:{enabled:$("#sEn").checked, off:$("#sOff").value, on:$("#sOn").value},
+    volume:+$("#vol").value, rotation:$("#rot").value, rotation_swap_portrait:$("#rotSwap").checked,
+    brightness:+$("#bri").value, touch_wake_minutes:+$("#wake").value, idle_return_seconds:+$("#idle").value,
+    offline_slide_seconds:+$("#slide").value, nightly_browser_restart:$("#nightly").value, cursor_park_seconds:+$("#park").value });
+  try{ const r = await api("/api/config",{json:c}); cfg=r.config; fillForm(); renderPages(); toast("Saved. The kiosk picks it up within a few seconds."); }
+  catch(e){ toast("Not saved: "+e.message); }
+}
+$$("[data-save]").forEach(b=>b.onclick=save);
+
+// ---- photos
+async function loadPhotos(){
+  try{ const l = await api("/api/photos"); $("#phCount").textContent = `(${l.length})`;
+    $("#phList").innerHTML = l.map(p=>`<div class="ph"><img loading="lazy" decoding="async" src="/photo/${encodeURIComponent(p.name)}" alt="">
+      <button data-del="${esc(p.name)}" title="Delete">✕</button><span>${esc(p.name)}</span></div>`).join(""); }catch(e){}
+}
+$("#phList").onclick=async e=>{ const n=e.target.dataset.del; if(!n||!confirm("Delete "+n+"?")) return;
+  try{ await api("/api/photos/"+encodeURIComponent(n),{method:"DELETE"}); e.target.parentElement.remove(); }catch(err){toast(err.message);} };
+function coverJpeg(file){ // scale so the photo covers 1920x1080 (keeps proportions; wide photos stay wide for panning)
+  return new Promise((res,rej)=>{ const img=new Image(), u=URL.createObjectURL(file);
+    img.onload=()=>{ URL.revokeObjectURL(u); const sc=Math.min(1, Math.max(1920/img.naturalWidth, 1080/img.naturalHeight));
+      const c=document.createElement("canvas"); c.width=Math.round(img.naturalWidth*sc); c.height=Math.round(img.naturalHeight*sc);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); c.toBlob(b=>b?res(b):rej(new Error("encode failed")),"image/jpeg",0.88); };
+    img.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error("not an image")); }; img.src=u; });
+}
+$("#phFile").onchange=async e=>{
+  const files=[...e.target.files]; let ok=0;
+  for(const [i,f] of files.entries()){
+    $("#phProg").textContent=`Uploading ${i+1} of ${files.length}: ${f.name}`;
+    try{ const b=await coverJpeg(f); const name=f.name.replace(/\.[^.]+$/,"").replace(/[^A-Za-z0-9._ -]/g,"_").slice(0,100)+".jpg";
+      await api("/api/photos",{method:"POST",body:b,headers:{"X-Filename":encodeURIComponent(name),"Content-Type":"image/jpeg"}}); ok++; }
+    catch(err){ toast(f.name+": "+err.message); }
+  }
+  $("#phProg").textContent=`Uploaded ${ok} of ${files.length}.`; e.target.value=""; loadPhotos();
+};
+
+// ---- system
+async function loadLogs(){ try{ $("#logs").textContent=(await api("/api/logs")).kioskd; }catch(e){} }
+$("#logsBtn").onclick=loadLogs;
+$("#resumeBtn").onclick=async()=>{ try{ const r=await api("/api/action",{json:{action:"update-resume"}}); toast(r.output||"Done"); refreshStatus(); }catch(e){toast(e.message);} };
+$("#rbBrowser").onclick=async()=>{ if(!confirm("Restart the browser? The screen goes black for ~20 s.")) return;
+  try{ await api("/api/action",{json:{action:"restart-browser"}}); toast("Browser restarting"); }catch(e){toast(e.message);} };
+$("#rbBoard").onclick=async()=>{ if(!confirm("Reboot the board? It is back in about a minute.")) return;
+  try{ await api("/api/action",{json:{action:"reboot"}}); toast("Rebooting… this page reconnects by itself"); }catch(e){toast(e.message);} };
+$("#pwBtn").onclick=async()=>{ try{ await api("/api/password",{json:{old:$("#pwOld").value,new:$("#pwNew").value}});
+  $("#pwOld").value=$("#pwNew").value=""; toast("Password changed. Sign in again."); setTimeout(showLogin,1500); }catch(e){toast(e.message);} };
+
+// ---- start
+let timers=[];
+async function start(){
+  try{ cfg = await api("/api/config"); }catch(e){ return; }
+  $("#login").hidden=true; $("#app").hidden=false; fillForm(); renderPages();
+  try{ const t=localStorage.getItem("adw-tab"); if(t) $(`#tabs [data-t="${t}"]`)?.click(); }catch(e){}
+  await refreshStatus(); refreshShot();
+  timers.forEach(clearInterval);
+  timers=[setInterval(refreshStatus,10000), setInterval(()=>{ if($("#t-status").classList.contains("on") && !document.hidden) refreshShot(); },30000)];
+}
+start();
+</script>
+</body>
+</html>

@@ -1,0 +1,1979 @@
+[    3.639345] Booting Linux on physical CPU 0x0000000000 [0x412fd050]
+[    3.639391] Linux version 6.1.172-vendor-rk35xx (build@armbian) (aarch64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP Sun Nov 15 05:44:38 UTC 2026
+[    3.649762] Machine model: ADW AD-C05-V1.2
+[    3.653067] efi: UEFI not found.
+[    3.653331] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-logo@0': base 0x0000000000000000, size 0 MiB
+[    3.653359] OF: fdt: Reserved memory: failed to reserve memory for node 'drm-cubic-lut@0': base 0x0000000000000000, size 0 MiB
+[    3.737272] Zone ranges:
+[    3.737287]   DMA      [mem 0x0000000000200000-0x000000007fffffff]
+[    3.737308]   DMA32    empty
+[    3.737314]   Normal   empty
+[    3.737322] Movable zone start for each node
+[    3.737325] Early memory node ranges
+[    3.737328]   node   0: [mem 0x0000000000200000-0x000000007fffffff]
+[    3.737343] Initmem setup node 0 [mem 0x0000000000200000-0x000000007fffffff]
+[    3.756635] On node 0, zone DMA: 512 pages in unavailable ranges
+[    3.756669] cma: Reserved 256 MiB at 0x000000006bc00000
+[    3.756828] psci: probing for conduit method from DT.
+[    3.756844] psci: PSCIv1.1 detected in firmware.
+[    3.756851] psci: Using standard PSCI v0.2 function IDs
+[    3.756858] psci: MIGRATE_INFO_TYPE not supported.
+[    3.756875] psci: SMC Calling Convention v1.2
+[    3.757377] percpu: Embedded 30 pages/cpu s82920 r8192 d31768 u122880
+[    3.757434] pcpu-alloc: s82920 r8192 d31768 u122880 alloc=30*4096
+[    3.757453] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    3.757591] Detected VIPT I-cache on CPU0
+[    3.757675] CPU features: detected: GIC system register CPU interface
+[    3.757682] CPU features: detected: Virtualization Host Extensions
+[    3.757697] CPU features: kernel page table isolation forced ON by KASLR
+[    3.757703] CPU features: detected: Kernel page table isolation (KPTI)
+[    3.757713] CPU features: detected: Broken broadcast TLBI completion
+[    3.757718] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    3.757728] alternatives: applying boot alternatives
+[    3.758490] Built 1 zonelists, mobility grouping on.  Total pages: 515592
+[    3.758511] Kernel command line: root=UUID=dd43ea4b-0d8d-4985-92f7-88aea1ce2b4d rootwait rootfstype=btrfs splash=verbose console=ttyS2,1500000 console=tty1 consoleblank=0 loglevel=1 ubootpart=6f8d9f16-f2df-488e-9ca0-9523143d47cf usb-storage.quirks=0x2537:0x1066:u,0x2537:0x1068:u cma=256M panic=10 vt.global_cursor_default=0 systemd.show_status=false  cgroup_enable=cpuset cgroup_memory=1 cgroup_enable=memory
+[    3.759467] Unknown kernel command line parameters "splash=verbose ubootpart=6f8d9f16-f2df-488e-9ca0-9523143d47cf cgroup_enable=memory cgroup_memory=1", will be passed to user space.
+[    3.760161] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    3.760511] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    3.760525] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    3.795195] Memory: 1728584K/2095104K available (18368K kernel code, 4178K rwdata, 15584K rodata, 8128K init, 675K bss, 104376K reserved, 262144K cma-reserved)
+[    3.795450] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    3.795516] ftrace: allocating 69950 entries in 274 pages
+[    3.980612] ftrace: allocated 274 pages with 3 groups
+[    3.980866] trace event string verifier disabled
+[    3.981225] rcu: Hierarchical RCU implementation.
+[    3.981234] rcu: 	RCU event tracing is enabled.
+[    3.981238] rcu: 	RCU restricting CPUs from NR_CPUS=8 to nr_cpu_ids=4.
+[    3.981248] 	Rude variant of Tasks RCU enabled.
+[    3.981251] 	Tracing variant of Tasks RCU enabled.
+[    3.981256] rcu: RCU calculated value of scheduler-enlistment delay is 30 jiffies.
+[    3.981262] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    4.023680] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    4.027386] GICv3: GIC: Using split EOI/Deactivate mode
+[    4.027402] GICv3: 320 SPIs implemented
+[    4.027411] GICv3: 0 Extended SPIs implemented
+[    4.027472] Root IRQ handler: gic_handle_irq
+[    4.027498] GICv3: GICv3 features: 16 PPIs
+[    4.027544] GICv3: CPU0: found redistributor 0 region 0:0x00000000fd460000
+[    4.028455] ITS [mem 0xfd440000-0xfd45ffff]
+[    4.028576] ITS@0x00000000fd440000: allocated 8192 Devices @640000 (indirect, esz 8, psz 64K, shr 0)
+[    4.028643] ITS@0x00000000fd440000: allocated 32768 Interrupt Collections @650000 (flat, esz 2, psz 64K, shr 0)
+[    4.028669] ITS: using cache flushing for cmd queue
+[    4.029353] GICv3: using LPI property table @0x0000000000660000
+[    4.029539] GIC: using cache flushing for LPI property table
+[    4.029551] GICv3: CPU0: using allocated LPI pending table @0x0000000000670000
+[    4.029678] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    4.081597] arch_timer: cp15 timer(s) running at 24.00MHz (phys).
+[    4.081632] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x588fe9dc0, max_idle_ns: 440795202592 ns
+[    4.081649] sched_clock: 56 bits at 24MHz, resolution 41ns, wraps every 4398046511097ns
+[    4.083916] Console: colour dummy device 80x25
+[    4.084010] printk: console [tty1] enabled
+[    4.084062] Calibrating delay loop (skipped), value calculated using timer frequency.. 48.00 BogoMIPS (lpj=80000)
+[    4.084083] pid_max: default: 32768 minimum: 301
+[    4.084313] LSM: Security Framework initializing
+[    4.084486] AppArmor: AppArmor initialized
+[    4.084527] LSM support for eBPF active
+[    4.084670] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    4.084699] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    4.088074] cblist_init_generic: Setting adjustable number of callback queues.
+[    4.088097] cblist_init_generic: Setting shift to 2 and lim to 1.
+[    4.088309] cblist_init_generic: Setting adjustable number of callback queues.
+[    4.088322] cblist_init_generic: Setting shift to 2 and lim to 1.
+[    4.088783] rcu: Hierarchical SRCU implementation.
+[    4.088795] rcu: 	Max phase no-delay instances is 1000.
+[    4.091127] Platform MSI: interrupt-controller@fd440000 domain created
+[    4.091912] PCI/MSI: /interrupt-controller@fd400000/interrupt-controller@fd440000 domain created
+[    4.092583] EFI services will not be available.
+[    4.093307] smp: Bringing up secondary CPUs ...
+[    4.094648] Detected VIPT I-cache on CPU1
+[    4.094756] GICv3: CPU1: found redistributor 100 region 0:0x00000000fd480000
+[    4.094795] GICv3: CPU1: using allocated LPI pending table @0x0000000000680000
+[    4.094867] CPU1: Booted secondary processor 0x0000000100 [0x412fd050]
+[    4.096255] Detected VIPT I-cache on CPU2
+[    4.096354] GICv3: CPU2: found redistributor 200 region 0:0x00000000fd4a0000
+[    4.096388] GICv3: CPU2: using allocated LPI pending table @0x0000000000690000
+[    4.096444] CPU2: Booted secondary processor 0x0000000200 [0x412fd050]
+[    4.097887] Detected VIPT I-cache on CPU3
+[    4.097988] GICv3: CPU3: found redistributor 300 region 0:0x00000000fd4c0000
+[    4.098021] GICv3: CPU3: using allocated LPI pending table @0x00000000006a0000
+[    4.098075] CPU3: Booted secondary processor 0x0000000300 [0x412fd050]
+[    4.098268] smp: Brought up 1 node, 4 CPUs
+[    4.098299] SMP: Total of 4 processors activated.
+[    4.098311] CPU features: detected: 32-bit EL0 Support
+[    4.098317] CPU features: detected: 32-bit EL1 Support
+[    4.098326] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    4.098334] CPU features: detected: Common not Private translations
+[    4.098341] CPU features: detected: CRC32 instructions
+[    4.098351] CPU features: detected: RCpc load-acquire (LDAPR)
+[    4.098357] CPU features: detected: LSE atomic instructions
+[    4.098365] CPU features: detected: Privileged Access Never
+[    4.098370] CPU features: detected: RAS Extension Support
+[    4.098380] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    4.098508] CPU: All CPU(s) started at EL2
+[    4.098518] alternatives: applying system-wide alternatives
+[    4.104037] devtmpfs: initialized
+[    4.149424] Registered cp15_barrier emulation handler
+[    4.149459] Registered setend emulation handler
+[    4.149784] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 6370867519511994 ns
+[    4.149823] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    4.158524] pinctrl core: initialized pinctrl subsystem
+[    4.159177] regulator-dummy: no parameters, enabled
+[    4.159747] DMI not present or invalid.
+[    4.160774] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    4.163134] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    4.163362] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    4.163632] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    4.163721] audit: initializing netlink subsys (disabled)
+[    4.164102] audit: type=2000 audit(0.079:1): state=initialized audit_enabled=0 res=1
+[    4.165231] Registered FIQ tty driver
+[    4.166143] thermal_sys: Registered thermal governor 'fair_share'
+[    4.166156] thermal_sys: Registered thermal governor 'step_wise'
+[    4.166165] thermal_sys: Registered thermal governor 'user_space'
+[    4.166172] thermal_sys: Registered thermal governor 'power_allocator'
+[    4.166274] cpuidle: using governor menu
+[    4.167230] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    4.167504] ASID allocator initialised with 32768 entries
+[    4.172928] ramoops: dmesg-0	0x20000@0x0000000000110000
+[    4.172999] ramoops: console	0x80000@0x0000000000130000
+[    4.173047] ramoops: pmsg	0x50000@0x00000000001b0000
+[    4.173295] printk: console [ramoops-1] enabled
+[    4.173307] pstore: Registered ramoops as persistent store backend
+[    4.173314] ramoops: using 0xf0000@0x110000, ecc: 0
+[    4.200738] /vop@fe040000: Fixed dependency cycle(s) with /hdmi@fe0a0000
+[    4.200897] /hdmi@fe0a0000: Fixed dependency cycle(s) with /vop@fe040000
+[    4.201817] /vop@fe040000: Fixed dependency cycle(s) with /edp@fe0c0000
+[    4.201977] /edp@fe0c0000: Fixed dependency cycle(s) with /vop@fe040000
+[    4.245633] rockchip-gpio fdd60000.gpio: probed /pinctrl/gpio@fdd60000
+[    4.246851] rockchip-gpio fe740000.gpio: probed /pinctrl/gpio@fe740000
+[    4.247909] rockchip-gpio fe750000.gpio: probed /pinctrl/gpio@fe750000
+[    4.249193] rockchip-gpio fe760000.gpio: probed /pinctrl/gpio@fe760000
+[    4.250200] rockchip-gpio fe770000.gpio: probed /pinctrl/gpio@fe770000
+[    4.250443] rockchip-pinctrl pinctrl: probed pinctrl
+[    4.262111] /edp@fe0c0000: Fixed dependency cycle(s) with /panel-edp
+[    4.262287] /panel-edp: Fixed dependency cycle(s) with /edp@fe0c0000
+[    4.265827] KASLR enabled
+[    4.303197] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    4.303223] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    4.303236] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    4.303245] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    4.303256] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    4.303265] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    4.303277] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    4.303285] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    4.306917] fiq_debugger fiq_debugger.0: error -ENXIO: IRQ fiq not found
+[    4.306964] fiq_debugger fiq_debugger.0: error -ENXIO: IRQ wakeup not found
+[    4.306986] fiq_debugger_probe: could not install nmi irq handler
+[    4.307414] printk: console [ttyFIQ0] enabled
+[    4.307813] Registered fiq debugger ttyFIQ0
+[    4.308648] dc_12v: 12000 mV, enabled
+[    4.308959] reg-fixed-voltage dc-12v: dc_12v supplying 12000000uV
+[    4.309248] reg-fixed-voltage vcc3v3-sys: Looking up vin-supply from device tree
+[    4.309279] vcc3v3_sys: supplied by dc_12v
+[    4.309298] dc_12v: could not add device link regulator.2: -ENOENT
+[    4.309375] vcc3v3_sys: 3300 mV, enabled
+[    4.309682] reg-fixed-voltage vcc3v3-sys: vcc3v3_sys supplying 3300000uV
+[    4.309943] reg-fixed-voltage vcc5v0-sys: Looking up vin-supply from device tree
+[    4.309971] vcc5v0_sys: supplied by dc_12v
+[    4.309990] dc_12v: could not add device link regulator.3: -ENOENT
+[    4.310065] vcc5v0_sys: 5000 mV, enabled
+[    4.310337] reg-fixed-voltage vcc5v0-sys: vcc5v0_sys supplying 5000000uV
+[    4.310566] reg-fixed-voltage vcc5v0-usb: Looking up vin-supply from device tree
+[    4.310594] vcc5v0_usb: supplied by dc_12v
+[    4.310611] dc_12v: could not add device link regulator.4: -ENOENT
+[    4.310706] vcc5v0_usb: 5000 mV, enabled
+[    4.310976] reg-fixed-voltage vcc5v0-usb: vcc5v0_usb supplying 5000000uV
+[    4.311491] reg-fixed-voltage vcc5v0-host-regulator: Looking up vin-supply from device tree
+[    4.311521] vcc5v0_host: supplied by vcc5v0_usb
+[    4.311539] vcc5v0_usb: could not add device link regulator.5: -ENOENT
+[    4.311635] vcc5v0_host: 5000 mV, enabled
+[    4.311936] reg-fixed-voltage vcc5v0-host-regulator: vcc5v0_host supplying 5000000uV
+[    4.312399] vcc5v0_otg: 5000 mV, disabled
+[    4.312625] reg-fixed-voltage vcc5v0-otg-regulator: Looking up vin-supply from device tree
+[    4.312653] vcc5v0_otg: supplied by vcc5v0_usb
+[    4.312813] reg-fixed-voltage vcc5v0-otg-regulator: vcc5v0_otg supplying 5000000uV
+[    4.313095] reg-fixed-voltage vcc3v3-lcd1-n: Looking up vin-supply from device tree
+[    4.313124] vcc3v3_lcd1_n: supplied by vcc3v3_sys
+[    4.313142] vcc3v3_sys: could not add device link regulator.7: -ENOENT
+[    4.313224] vcc3v3_lcd1_n: 3300 mV, enabled
+[    4.313534] reg-fixed-voltage vcc3v3-lcd1-n: vcc3v3_lcd1_n supplying 3300000uV
+[    4.314013] vcc_touch: no parameters, enabled
+[    4.314309] reg-fixed-voltage vcc-touch: vcc_touch supplying 0uV
+[    4.315997] iommu: Default domain type: Translated 
+[    4.316025] iommu: DMA domain TLB invalidation policy: strict mode 
+[    4.316782] SCSI subsystem initialized
+[    4.316854] libata version 3.00 loaded.
+[    4.317215] usbcore: registered new interface driver usbfs
+[    4.317299] usbcore: registered new interface driver hub
+[    4.317365] usbcore: registered new device driver usb
+[    4.317619] mc: Linux media interface: v0.10
+[    4.317713] videodev: Linux video capture interface: v2.00
+[    4.317946] pps_core: LinuxPPS API ver. 1 registered
+[    4.317961] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    4.317996] PTP clock support registered
+[    4.319047] arm-scmi firmware:scmi: Enabled polling mode TX channel - prot_id:16
+[    4.319314] arm-scmi firmware:scmi: SCMI Notifications - Core Enabled.
+[    4.319398] arm-scmi firmware:scmi: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+[    4.322765] Advanced Linux Sound Architecture Driver Initialized.
+[    4.323891] Bluetooth: Core ver 2.22
+[    4.323980] NET: Registered PF_BLUETOOTH protocol family
+[    4.323994] Bluetooth: HCI device and connection manager initialized
+[    4.324014] Bluetooth: HCI socket layer initialized
+[    4.324030] Bluetooth: L2CAP socket layer initialized
+[    4.324072] Bluetooth: SCO socket layer initialized
+[    4.324219] NetLabel: Initializing
+[    4.324230] NetLabel:  domain hash size = 128
+[    4.324241] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    4.324366] NetLabel:  unlabeled traffic allowed by default
+[    4.325000] vgaarb: loaded
+[    4.326473] clocksource: Switched to clocksource arch_sys_counter
+[    4.327378] VFS: Disk quotas dquot_6.6.0
+[    4.327466] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    4.328378] AppArmor: AppArmor Filesystem Enabled
+[    4.347278] NET: Registered PF_INET protocol family
+[    4.347604] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    4.350786] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    4.350863] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    4.350975] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    4.351137] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    4.351650] TCP: Hash tables configured (established 16384 bind 16384)
+[    4.352050] MPTCP token hash table entries: 2048 (order: 4, 49152 bytes, linear)
+[    4.352179] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    4.352244] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    4.352569] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    4.353449] RPC: Registered named UNIX socket transport module.
+[    4.353467] RPC: Registered udp transport module.
+[    4.353477] RPC: Registered tcp transport module.
+[    4.353485] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    4.355197] PCI: CLS 0 bytes, default 64
+[    4.356173] Trying to unpack rootfs image as initramfs...
+[    4.360350] rockchip-thermal fe710000.tsadc: tsadc is probed successfully!
+[    4.378254] hw perfevents: enabled with armv8_cortex_a55 PMU driver, 7 counters available
+[    4.379906] kvm [1]: IPA Size Limit: 40 bits
+[    4.379957] kvm [1]: GICv3: no GICV resource entry
+[    4.379971] kvm [1]: disabling GICv2 emulation
+[    4.379981] kvm [1]: GIC system register CPU interface enabled
+[    4.387129] kvm [1]: vgic interrupt IRQ9
+[    4.396552] kvm [1]: VHE mode initialized successfully
+[    5.355344] Freeing initrd memory: 15700K
+[    5.603836] Initialise system trusted keyrings
+[    5.604289] workingset: timestamp_bits=46 max_order=19 bucket_order=0
+[    5.613100] zbud: loaded
+[    5.616410] NFS: Registering the id_resolver key type
+[    5.616527] Key type id_resolver registered
+[    5.616543] Key type id_legacy registered
+[    5.616691] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    5.616710] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    5.670433] NET: Registered PF_ALG protocol family
+[    5.670463] Key type asymmetric registered
+[    5.670479] Asymmetric key parser 'x509' registered
+[    5.711314] alg: self-tests for CTR-KDF (hmac(sha256)) passed
+[    5.711466] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    5.711769] io scheduler mq-deadline registered
+[    5.711787] io scheduler kyber registered
+[    5.719470] phy phy-fe8a0000.usb2-phy.0: Looking up phy-supply from device tree
+[    5.719524] vcc5v0_host: could not add device link phy-fe8a0000.usb2-phy.0: -ENOENT
+[    5.719989] phy phy-fe8a0000.usb2-phy.1: Looking up phy-supply from device tree
+[    5.720013] phy phy-fe8a0000.usb2-phy.1: Looking up phy-supply property in node /usb2-phy@fe8a0000/otg-port failed
+[    5.720167] phy phy-fe8a0000.usb2-phy.1: Looking up vbus-supply from device tree
+[    5.723829] phy phy-fe8b0000.usb2-phy.2: Looking up phy-supply from device tree
+[    5.723882] vcc5v0_host: could not add device link phy-fe8b0000.usb2-phy.2: -ENOENT
+[    5.724186] phy phy-fe8b0000.usb2-phy.3: Looking up phy-supply from device tree
+[    5.724234] vcc5v0_host: could not add device link phy-fe8b0000.usb2-phy.3: -ENOENT
+[    5.724527] phy phy-fe8b0000.usb2-phy.3: Looking up vbus-supply from device tree
+[    5.724550] phy phy-fe8b0000.usb2-phy.3: Looking up vbus-supply property in node /usb2-phy@fe8b0000/otg-port failed
+[    5.729449] phy phy-fe830000.phy.4: Looking up phy-supply from device tree
+[    5.729485] phy phy-fe830000.phy.4: Looking up phy-supply property in node /phy@fe830000 failed
+[    5.730466] phy phy-fe840000.phy.5: Looking up phy-supply from device tree
+[    5.730492] phy phy-fe840000.phy.5: Looking up phy-supply property in node /phy@fe840000 failed
+[    5.731037] phy phy-fdcb0000.syscon:edp-phy.6: Looking up phy-supply from device tree
+[    5.731061] phy phy-fdcb0000.syscon:edp-phy.6: Looking up phy-supply property in node /syscon@fdcb0000/edp-phy failed
+[    5.739856] iep: Module initialized.
+[    5.739983] mpp_service mpp-srv: 90eefde08d7d author: Chandler Chen 2026-06-01 video: rockchip: mpp: fix vepu510 spurious wdg timeout after page fault
+[    5.740004] mpp_service mpp-srv: probe start
+[    5.748144] mpp_service mpp-srv: probe success
+[    5.757145] dma-pl330 fe530000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    5.757180] dma-pl330 fe530000.dma-controller: 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    5.761093] dma-pl330 fe550000.dma-controller: Loaded driver for PL330 DMAC-241330
+[    5.761121] dma-pl330 fe550000.dma-controller: 	DBUFF-128x8bytes Num_Chans-8 Num_Peri-32 Num_Events-16
+[    5.761750] rockchip-pvtm fde00000.pvtm: pvtm@0 probed
+[    5.762017] rockchip-pvtm fde80000.pvtm: pvtm@1 probed
+[    5.762253] rockchip-pvtm fde90000.pvtm: pvtm@2 probed
+[    5.763471] rockchip-system-monitor rockchip-system-monitor: system monitor probe
+[    5.765336] arm-scmi firmware:scmi: Failed. SCMI protocol 22 not active.
+[    5.765806] Serial: 8250/16550 driver, 10 ports, IRQ sharing disabled
+[    5.767577] fe650000.serial: ttyS1 at MMIO 0xfe650000 (irq = 34, base_baud = 1500000) is a 16550A
+[    5.767876] serial serial0: tty port ttyS1 registered
+[    5.769074] fe670000.serial: ttyS3 at MMIO 0xfe670000 (irq = 35, base_baud = 1500000) is a 16550A
+[    5.770502] fe6b0000.serial: ttyS7 at MMIO 0xfe6b0000 (irq = 36, base_baud = 1500000) is a 16550A
+[    5.771859] fe6d0000.serial: ttyS9 at MMIO 0xfe6d0000 (irq = 37, base_baud = 1500000) is a 16550A
+[    5.776381] random: crng init done
+[    5.799950] brd: module loaded
+[    5.809664] loop: module loaded
+[    5.810431] rbd: loaded (major 254)
+[    5.811013] lkdtm: No crash points registered, enable through debugfs
+[    5.821294] rk_gmac-dwmac fe010000.ethernet: Looking up phy-supply from device tree
+[    5.821340] rk_gmac-dwmac fe010000.ethernet: Looking up phy-supply property in node /ethernet@fe010000 failed
+[    5.821386] rk_gmac-dwmac fe010000.ethernet: supply phy not found, using dummy regulator
+[    5.821603] rk_gmac-dwmac fe010000.ethernet: clock input or output? (input).
+[    5.821626] rk_gmac-dwmac fe010000.ethernet: Can not read property: tx_delay.
+[    5.821638] rk_gmac-dwmac fe010000.ethernet: set tx_delay to 0xffffffff
+[    5.821654] rk_gmac-dwmac fe010000.ethernet: Can not read property: rx_delay.
+[    5.821665] rk_gmac-dwmac fe010000.ethernet: set rx_delay to 0xffffffff
+[    5.821703] rk_gmac-dwmac fe010000.ethernet: integrated PHY? (no).
+[    5.821776] rk_gmac-dwmac fe010000.ethernet: cannot get clock clk_mac_ref
+[    5.821807] rk_gmac-dwmac fe010000.ethernet: clock input from PHY
+[    5.822082] rk_gmac-dwmac fe010000.ethernet: init for RMII
+[    5.822453] rk_gmac-dwmac fe010000.ethernet: User ID: 0x30, Synopsys ID: 0x51
+[    5.822479] rk_gmac-dwmac fe010000.ethernet: 	DWMAC4/5
+[    5.822495] rk_gmac-dwmac fe010000.ethernet: DMA HW capability register supported
+[    5.822509] rk_gmac-dwmac fe010000.ethernet: RX Checksum Offload Engine supported
+[    5.822520] rk_gmac-dwmac fe010000.ethernet: TX Checksum insertion supported
+[    5.822531] rk_gmac-dwmac fe010000.ethernet: Wake-Up On Lan supported
+[    5.822643] rk_gmac-dwmac fe010000.ethernet: TSO supported
+[    5.822659] rk_gmac-dwmac fe010000.ethernet: Enable RX Mitigation via HW Watchdog Timer
+[    5.822676] rk_gmac-dwmac fe010000.ethernet: Enabled RFS Flow TC (entries=10)
+[    5.822692] rk_gmac-dwmac fe010000.ethernet: TSO feature enabled
+[    5.822705] rk_gmac-dwmac fe010000.ethernet: Using 32/32 bits DMA host/device width
+[    5.979515] usbcore: registered new interface driver rndis_wlan
+[    5.979606] usbcore: registered new interface driver asix
+[    5.979695] usbcore: registered new interface driver cdc_ether
+[    5.979781] usbcore: registered new interface driver rndis_host
+[    5.979919] usbcore: registered new interface driver cdc_ncm
+[    5.980298] VFIO - User Level meta-driver version: 0.3
+[    5.987874] phy phy-fe8b0000.usb2-phy.3: illegal mode
+[    5.989875] ehci-platform fd800000.usb: EHCI Host Controller
+[    5.989910] phy phy-fe8b0000.usb2-phy.3: illegal mode
+[    5.989934] ehci-platform fd800000.usb: new USB bus registered, assigned bus number 1
+[    5.989942] ohci-platform fd840000.usb: Generic Platform OHCI controller
+[    5.989978] ohci-platform fd840000.usb: new USB bus registered, assigned bus number 2
+[    5.990183] ehci-platform fd800000.usb: irq 41, io mem 0xfd800000
+[    5.990209] ohci-platform fd840000.usb: irq 43, io mem 0xfd840000
+[    5.990368] usbcore: registered new interface driver cdc_acm
+[    5.990384] cdc_acm: USB Abstract Control Model driver for USB modems and ISDN adapters
+[    5.990475] ehci-platform fd880000.usb: EHCI Host Controller
+[    5.990519] ohci-platform fd8c0000.usb: Generic Platform OHCI controller
+[    5.990522] ehci-platform fd880000.usb: new USB bus registered, assigned bus number 3
+[    5.990566] ohci-platform fd8c0000.usb: new USB bus registered, assigned bus number 4
+[    5.990704] ehci-platform fd880000.usb: irq 42, io mem 0xfd880000
+[    5.990757] ohci-platform fd8c0000.usb: irq 44, io mem 0xfd8c0000
+[    5.990915] usbcore: registered new interface driver uas
+[    5.991023] usbcore: registered new interface driver usb-storage
+[    5.991913] mousedev: PS/2 mouse device common for all mice
+[    5.993077] .. rk pwm remotectl v2.0 init
+[    5.993589] input: fe6e0030.pwm as /devices/platform/fe6e0030.pwm/input/input0
+[    5.994287] remotectl-pwm fe6e0030.pwm: Controller support pwrkey capture
+[    5.995160] i2c_dev: i2c /dev entries driver
+[    5.998356] fan53555-regulator 0-001c: FAN53555 Option[12] Rev[15] Detected!
+[    5.998409] fan53555-regulator 0-001c: Looking up vin-supply from device tree
+[    5.998779] vdd_cpu: supplied by vcc5v0_sys
+[    5.998803] vcc5v0_sys: could not add device link regulator.9: -ENOENT
+[    5.999400] vdd_cpu: override max_uV, 1390000 -> 1387500
+[    6.002214] vdd_cpu: 712 <--> 1387 mV at 1025 mV, enabled
+[    6.003204] ehci-platform fd800000.usb: USB 2.0 started, EHCI 1.00
+[    6.003769] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.01
+[    6.003794] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.003811] usb usb1: Product: EHCI Host Controller
+[    6.003824] usb usb1: Manufacturer: Linux 6.1.172-vendor-rk35xx ehci_hcd
+[    6.003838] usb usb1: SerialNumber: fd800000.usb
+[    6.004687] hub 1-0:1.0: USB hub found
+[    6.004802] hub 1-0:1.0: 1 port detected
+[    6.008372] rk808 0-0020: chip id: 0x8090
+[    6.008453] rk808 0-0020: No cache defaults, reading back from HW
+[    6.016527] ehci-platform fd880000.usb: USB 2.0 started, EHCI 1.00
+[    6.017125] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.01
+[    6.017150] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.017167] usb usb3: Product: EHCI Host Controller
+[    6.017180] usb usb3: Manufacturer: Linux 6.1.172-vendor-rk35xx ehci_hcd
+[    6.017194] usb usb3: SerialNumber: fd880000.usb
+[    6.018044] hub 3-0:1.0: USB hub found
+[    6.018144] hub 3-0:1.0: 1 port detected
+[    6.032298] rk808 0-0020: source: on=0x40, off=0x00
+[    6.032329] rk808 0-0020: support dcdc3 fb mode:-22, 0
+[    6.032349] rk808 0-0020: support pmic reset mode:0,0
+[    6.044520] rk808-regulator rk817-regulator: there is no dvs0 gpio
+[    6.044578] rk808-regulator rk817-regulator: there is no dvs1 gpio
+[    6.044683] rk808 0-0020: Looking up vcc1-supply from device tree
+[    6.044715] vdd_logic: supplied by vcc3v3_sys
+[    6.044734] vcc3v3_sys: could not add device link regulator.10: -ENOENT
+[    6.045274] vdd_logic: 500 <--> 1350 mV at 875 mV, enabled
+[    6.045798] rk808 0-0020: Looking up vcc2-supply from device tree
+[    6.045829] vdd_gpu: supplied by vcc3v3_sys
+[    6.045848] vcc3v3_sys: could not add device link regulator.11: -ENOENT
+[    6.046316] vdd_gpu: 500 <--> 1350 mV at 850 mV, enabled
+[    6.050192] rk808 0-0020: Looking up vcc3-supply from device tree
+[    6.050222] vcc_ddr: supplied by vcc3v3_sys
+[    6.050240] vcc3v3_sys: could not add device link regulator.12: -ENOENT
+[    6.050726] vcc_ddr: at 500 mV, enabled
+[    6.050947] usb usb4: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.01
+[    6.050972] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.050989] usb usb4: Product: Generic Platform OHCI controller
+[    6.051002] usb usb4: Manufacturer: Linux 6.1.172-vendor-rk35xx ohci_hcd
+[    6.051015] usb usb4: SerialNumber: fd8c0000.usb
+[    6.051179] rk808 0-0020: Looking up vcc4-supply from device tree
+[    6.051208] vdd_npu: supplied by vcc3v3_sys
+[    6.051233] vcc3v3_sys: could not add device link regulator.13: -ENOENT
+[    6.051723] vdd_npu: 900 <--> 1350 mV at 925 mV, enabled
+[    6.051870] hub 4-0:1.0: USB hub found
+[    6.051954] hub 4-0:1.0: 1 port detected
+[    6.052221] rk808 0-0020: Looking up vcc9-supply from device tree
+[    6.052254] vcc_1v8: supplied by vcc3v3_sys
+[    6.052272] vcc3v3_sys: could not add device link regulator.14: -ENOENT
+[    6.052732] vcc_1v8: 1800 mV, enabled
+[    6.052957] usb usb2: New USB device found, idVendor=1d6b, idProduct=0001, bcdDevice= 6.01
+[    6.052983] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.052999] usb usb2: Product: Generic Platform OHCI controller
+[    6.053012] usb usb2: Manufacturer: Linux 6.1.172-vendor-rk35xx ohci_hcd
+[    6.053025] usb usb2: SerialNumber: fd840000.usb
+[    6.053204] rk808 0-0020: Looking up vcc5-supply from device tree
+[    6.053237] vdda0v9_image: supplied by vcc3v3_sys
+[    6.053255] vcc3v3_sys: could not add device link regulator.15: -ENOENT
+[    6.053890] hub 2-0:1.0: USB hub found
+[    6.053976] hub 2-0:1.0: 1 port detected
+[    6.054253] vdda0v9_image: 900 mV, enabled
+[    6.054733] rk808 0-0020: Looking up vcc5-supply from device tree
+[    6.054766] vdda_0v9: supplied by vcc3v3_sys
+[    6.054786] vcc3v3_sys: could not add device link regulator.16: -ENOENT
+[    6.055814] vdda_0v9: 900 mV, enabled
+[    6.056241] rk808 0-0020: Looking up vcc5-supply from device tree
+[    6.056272] vdda0v9_pmu: supplied by vcc3v3_sys
+[    6.056290] vcc3v3_sys: could not add device link regulator.17: -ENOENT
+[    6.057284] vdda0v9_pmu: 900 mV, enabled
+[    6.057725] rk808 0-0020: Looking up vcc6-supply from device tree
+[    6.057755] vccio_acodec: supplied by vcc3v3_sys
+[    6.057774] vcc3v3_sys: could not add device link regulator.18: -ENOENT
+[    6.058760] vccio_acodec: 3300 mV, enabled
+[    6.059193] rk808 0-0020: Looking up vcc6-supply from device tree
+[    6.059222] vccio_sd: supplied by vcc3v3_sys
+[    6.059248] vcc3v3_sys: could not add device link regulator.19: -ENOENT
+[    6.060253] vccio_sd: 1800 <--> 3300 mV at 3300 mV, enabled
+[    6.060669] rk808 0-0020: Looking up vcc6-supply from device tree
+[    6.060699] vcc3v3_pmu: supplied by vcc3v3_sys
+[    6.060718] vcc3v3_sys: could not add device link regulator.20: -ENOENT
+[    6.061732] vcc3v3_pmu: 3300 mV, enabled
+[    6.062167] rk808 0-0020: Looking up vcc7-supply from device tree
+[    6.062196] vcca_1v8: supplied by vcc3v3_sys
+[    6.062216] vcc3v3_sys: could not add device link regulator.21: -ENOENT
+[    6.063171] vcca_1v8: 1800 mV, enabled
+[    6.063625] rk808 0-0020: Looking up vcc7-supply from device tree
+[    6.063655] vcca1v8_pmu: supplied by vcc3v3_sys
+[    6.063675] vcc3v3_sys: could not add device link regulator.22: -ENOENT
+[    6.064669] vcca1v8_pmu: 1800 mV, enabled
+[    6.065125] rk808 0-0020: Looking up vcc7-supply from device tree
+[    6.065155] vcca1v8_image: supplied by vcc3v3_sys
+[    6.065174] vcc3v3_sys: could not add device link regulator.23: -ENOENT
+[    6.066178] vcca1v8_image: 1800 mV, enabled
+[    6.066659] rk808 0-0020: Looking up vcc9-supply from device tree
+[    6.066691] vcc_3v3: supplied by vcc3v3_sys
+[    6.066711] vcc3v3_sys: could not add device link regulator.24: -ENOENT
+[    6.067162] vcc_3v3: at 3300 mV, enabled
+[    6.067574] rk808 0-0020: Looking up vcc8-supply from device tree
+[    6.067604] vcc3v3_sd: supplied by vcc3v3_sys
+[    6.067623] vcc3v3_sys: could not add device link regulator.25: -ENOENT
+[    6.068082] vcc3v3_sd: at 3300 mV, enabled
+[    6.068471] rk817-battery: Failed to locate of_node [id: -1]
+[    6.068702] rk817-battery rk817-battery: Failed to find matching dt id
+[    6.068888] rk817-charger: Failed to locate of_node [id: -1]
+[    6.069071] rk817-charger rk817-charger: Failed to find matching dt id
+[    6.075877] rk808-rtc rk817-rtc: registered as rtc1
+[    6.076976] dw-apb-uart fe650000.serial: Failed to create device link (0x180) with 0-0020
+[    6.081014] dw-apb-uart fe650000.serial: Failed to create device link (0x180) with 1-0051
+[    6.085570] rtc-hym8563 1-0051: rtc information is valid
+[    6.093198] rtc-hym8563 1-0051: registered as rtc0
+[    6.094287] rtc-hym8563 1-0051: setting system clock to 2026-12-03T09:20:14 UTC (1796289614)
+[    6.094345] dw-apb-uart fe650000.serial: Failed to create device link (0x180) with 1-0051
+[    6.096224] rockchip-pinctrl pinctrl: pin gpio3-11 already requested by fe010000.ethernet; cannot claim for fe5e0000.i2c
+[    6.096248] rockchip-pinctrl pinctrl: pin-107 (fe5e0000.i2c) status -22
+[    6.096265] rockchip-pinctrl pinctrl: could not request pin 107 (gpio3-11) from group i2c5m0-xfer  on device rockchip-pinctrl
+[    6.096282] rk3x-i2c fe5e0000.i2c: Error applying setting, reverse things back
+[    6.098959] rockchip-mipi-csi2-hw fdfb0000.mipi-csi2-hw: enter mipi csi2 hw probe!
+[    6.099365] rockchip-mipi-csi2-hw fdfb0000.mipi-csi2-hw: probe success, v4l2_dev:mipi-csi2-hw!
+[    6.105180] usbcore: registered new interface driver uvcvideo
+[    6.111144] sdhci: Secure Digital Host Controller Interface driver
+[    6.111169] sdhci: Copyright(c) Pierre Ossman
+[    6.111187] Synopsys Designware Multimedia Card Interface Driver
+[    6.112743] sdhci-pltfm: SDHCI platform and OF driver helper
+[    6.113972] dwmmc_rockchip fe2c0000.mmc: No normal pinctrl state
+[    6.113998] dwmmc_rockchip fe2c0000.mmc: No idle pinctrl state
+[    6.114122] dwmmc_rockchip fe2b0000.mmc: No normal pinctrl state
+[    6.114142] dwmmc_rockchip fe2b0000.mmc: No idle pinctrl state
+[    6.114516] dwmmc_rockchip fe2c0000.mmc: IDMAC supports 32-bit address mode.
+[    6.114570] dwmmc_rockchip fe2c0000.mmc: Using internal DMA controller.
+[    6.114590] dwmmc_rockchip fe2c0000.mmc: Version ID is 270a
+[    6.114678] dwmmc_rockchip fe2c0000.mmc: DW MMC controller at irq 77,32 bit host data width,256 deep fifo
+[    6.114858] dwmmc_rockchip fe2c0000.mmc: Looking up vmmc-supply from device tree
+[    6.114869] dwmmc_rockchip fe2b0000.mmc: IDMAC supports 32-bit address mode.
+[    6.114891] dwmmc_rockchip fe2c0000.mmc: Looking up vmmc-supply property in node /mmc@fe2c0000 failed
+[    6.114914] dwmmc_rockchip fe2b0000.mmc: Using internal DMA controller.
+[    6.114930] dwmmc_rockchip fe2b0000.mmc: Version ID is 270a
+[    6.114974] dwmmc_rockchip fe2c0000.mmc: Looking up vqmmc-supply from device tree
+[    6.114996] dwmmc_rockchip fe2c0000.mmc: Looking up vqmmc-supply property in node /mmc@fe2c0000 failed
+[    6.115010] dwmmc_rockchip fe2b0000.mmc: DW MMC controller at irq 78,32 bit host data width,256 deep fifo
+[    6.115159] dwmmc_rockchip fe2b0000.mmc: Looking up vmmc-supply from device tree
+[    6.115455] dwmmc_rockchip fe2c0000.mmc: allocated mmc-pwrseq
+[    6.115477] mmc_host mmc2: card is non-removable.
+[    6.115754] dwmmc_rockchip fe2b0000.mmc: Looking up vqmmc-supply from device tree
+[    6.116398] sdhci-dwcmshc fe310000.mmc: Looking up vmmc-supply from device tree
+[    6.116428] sdhci-dwcmshc fe310000.mmc: Looking up vmmc-supply property in node /mmc@fe310000 failed
+[    6.116553] sdhci-dwcmshc fe310000.mmc: Looking up vqmmc-supply from device tree
+[    6.116574] sdhci-dwcmshc fe310000.mmc: Looking up vqmmc-supply property in node /mmc@fe310000 failed
+[    6.119954] ledtrig-cpu: registered to indicate activity on CPUs
+[    6.120050] arm-scmi firmware:scmi: Failed. SCMI protocol 17 not active.
+[    6.120191] SMCCC: SOC_ID: ARCH_SOC_ID not implemented, skipping ....
+[    6.121940] cryptodev: driver 1.12 loaded.
+[    6.122075] hid: raw HID events driver (C) Jiri Kosina
+[    6.122522] usbcore: registered new interface driver usbhid
+[    6.122538] usbhid: USB HID core driver
+[    6.123083] rockchip,bus bus-npu: Looking up bus-supply from device tree
+[    6.123512] rockchip,bus bus-npu: bin=0
+[    6.123564] rockchip,bus bus-npu: Failed to get leakage
+[    6.123739] rockchip,bus bus-npu: pvtm = 87630, from nvmem
+[    6.123769] rockchip,bus bus-npu: pvtm-volt-sel=1
+[    6.123842] rockchip,bus bus-npu: Looking up pvtm-supply from device tree
+[    6.125479] rockchip,bus bus-npu: avs=0
+[    6.129299] mmc_host mmc1: Bus speed (slot 0) = 375000Hz (slot req 400000Hz, actual 375000HZ div = 0)
+[    6.132601] rockchip-saradc fe720000.saradc: Looking up vref-supply from device tree
+[    6.134533] SPI driver inv-icm42600-spi has no spi_device_id for invensense,icm42600
+[    6.134555] SPI driver inv-icm42600-spi has no spi_device_id for invensense,icm42602
+[    6.134566] SPI driver inv-icm42600-spi has no spi_device_id for invensense,icm42605
+[    6.134575] SPI driver inv-icm42600-spi has no spi_device_id for invensense,icm42622
+[    6.136738] usbcore: registered new interface driver snd-usb-audio
+[    6.140732] rk817-codec rk817-codec: DMA mask not set
+[    6.144368] [Awinic] aw87xxx_pa_init:driver version: v2.2.0
+[    6.148569] rockchip-i2s-tdm fe410000.i2s: Register PCM for TRCM mode
+[    6.150703] mmc0: SDHCI controller on fe310000.mmc [fe310000.mmc] using ADMA
+[    6.151579] rockchip-pinctrl pinctrl: pin gpio3-21 already requested by fe010000.ethernet; cannot claim for fe460000.spdif
+[    6.151605] rockchip-pinctrl pinctrl: pin-117 (fe460000.spdif) status -22
+[    6.151623] rockchip-pinctrl pinctrl: could not request pin 117 (gpio3-21) from group spdifm1-tx  on device rockchip-pinctrl
+[    6.151640] rockchip-spdif fe460000.spdif: Error applying setting, reverse things back
+[    6.154228] rk-multicodecs rk809-sound: Has no ADC channel
+[    6.154647] rk-multicodecs rk809-sound: ASoC: Property 'rockchip,audio-routing' does not exist or its length is not even
+[    6.156314] rk817-codec rk817-codec: rk817_probe: chip_name:0x80, chip_ver:0x94
+[    6.166045] input: rockchip-rk809 Headset as /devices/platform/rk809-sound/sound/card0/input1
+[    6.262769] sdhci-dwcmshc fe310000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode
+[    6.262866] sdhci-dwcmshc fe310000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode
+[    6.262892] sdhci-dwcmshc fe310000.mmc: Can't reduce the clock below 52MHz in HS200/HS400 mode
+[    6.264622] mmc0: Host Software Queue enabled
+[    6.264721] mmc0: new HS200 MMC card at address 0001
+[    6.270108] mmcblk0: mmc0:0001 A3A551 28.9 GiB 
+[    6.284149]  mmcblk0: p1 p2
+[    6.291678] mmcblk0boot0: mmc0:0001 A3A551 4.00 MiB 
+[    6.292001] NET: Registered PF_PACKET protocol family
+[    6.293364] [BT_RFKILL]: Enter rfkill_rk_init
+[    6.293395] [WLAN_RFKILL]: Enter rfkill_wlan_init
+[    6.295274] [WLAN_RFKILL]: Enter rfkill_wlan_probe
+[    6.295341] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi_chip_type = ap6212
+[    6.295357] [WLAN_RFKILL]: wlan_platdata_parse_dt: enable wifi power control.
+[    6.295372] [WLAN_RFKILL]: wlan_platdata_parse_dt: wifi power controled by gpio.
+[    6.295465] [WLAN_RFKILL]: wlan_platdata_parse_dt: WIFI,host_wake_irq = 74, flags = 0.
+[    6.295505] [WLAN_RFKILL]: wlan_platdata_parse_dt: The ref_wifi_clk not found !
+[    6.295518] [WLAN_RFKILL]: rfkill_wlan_probe: init gpio
+[    6.295534] [WLAN_RFKILL]: rfkill_set_wifi_bt_power: 1
+[    6.295552] [WLAN_RFKILL]: Exit rfkill_wlan_probe
+[    6.297236] Key type dns_resolver registered
+[    6.297362] Key type ceph registered
+[    6.299004] libceph: loaded (mon/osd proto 15/24)
+[    6.304398] mmcblk0boot1: mmc0:0001 A3A551 4.00 MiB 
+[    6.304558] registered taskstats version 1
+[    6.304659] Loading compiled-in X.509 certificates
+[    6.314377] zswap: loaded using pool zstd/zbud
+[    6.315982] Key type .fscrypt registered
+[    6.316005] Key type fscrypt-provisioning registered
+[    6.316704] pstore: Using crash dump compression: deflate
+[    6.317189] mmcblk0rpmb: mmc0:0001 A3A551 16.0 MiB, chardev (234:0)
+[    6.317482] Key type encrypted registered
+[    6.317979] AppArmor: AppArmor sha1 policy hashing enabled
+[    6.334419] rga: rga_iommu_bind, binding map scheduler failed!
+[    6.334446] rga: rga iommu bind failed!
+[    6.336664] mmc_host mmc2: Bus speed (slot 0) = 375000Hz (slot req 400000Hz, actual 375000HZ div = 0)
+[    6.393416] rockchip-iodomain fdc20000.syscon:io-domains: Looking up pmuio1-supply from device tree
+[    6.393456] rockchip-iodomain fdc20000.syscon:io-domains: Looking up pmuio1-supply property in node /syscon@fdc20000/io-domains failed
+[    6.393534] rockchip-iodomain fdc20000.syscon:io-domains: Looking up pmuio2-supply from device tree
+[    6.393879] rockchip-iodomain fdc20000.syscon:io-domains: pmuio2(3300000 uV) supplied by vcc3v3_pmu
+[    6.393910] rockchip-iodomain fdc20000.syscon:io-domains: Looking up vccio1-supply from device tree
+[    6.394219] rockchip-iodomain fdc20000.syscon:io-domains: vccio1(3300000 uV) supplied by vccio_acodec
+[    6.394249] rockchip-iodomain fdc20000.syscon:io-domains: Looking up vccio2-supply from device tree
+[    6.394270] rockchip-iodomain fdc20000.syscon:io-domains: Looking up vccio2-supply property in node /syscon@fdc20000/io-domains failed
+[    6.394329] rockchip-iodomain fdc20000.syscon:io-domains: Looking up vccio3-supply from device tree
+[    6.394604] rockchip-iodomain fdc20000.syscon:io-domains: vccio3(3300000 uV) supplied by vccio_sd
+[    6.394640] rockchip-iodomain fdc20000.syscon:io-domains: Looking up vccio4-supply from device tree
+[    6.394930] rockchip-iodomain fdc20000.syscon:io-domains: vccio4(1800000 uV) supplied by vcc_1v8
+[    6.394959] rockchip-iodomain fdc20000.syscon:io-domains: Looking up vccio5-supply from device tree
+[    6.395231] rockchip-iodomain fdc20000.syscon:io-domains: vccio5(3300000 uV) supplied by vcc_3v3
+[    6.395261] rockchip-iodomain fdc20000.syscon:io-domains: Looking up vccio6-supply from device tree
+[    6.395383] rockchip-iodomain fdc20000.syscon:io-domains: vccio6(1800000 uV) supplied by vcc_1v8
+[    6.395413] rockchip-iodomain fdc20000.syscon:io-domains: Looking up vccio7-supply from device tree
+[    6.395588] rockchip-iodomain fdc20000.syscon:io-domains: vccio7(3300000 uV) supplied by vcc_3v3
+[    6.397986] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up npu-supply from device tree
+[    6.400037] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up vpu-supply from device tree
+[    6.400081] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up vpu-supply property in node /power-management@fdd90000/power-controller failed
+[    6.401650] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up rga-supply from device tree
+[    6.401690] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up rga-supply property in node /power-management@fdd90000/power-controller failed
+[    6.405853] vendor storage:20190527 ret = 0
+[    6.407214] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up rkvenc-supply from device tree
+[    6.407257] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up rkvenc-supply property in node /power-management@fdd90000/power-controller failed
+[    6.408993] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up rkvdec-supply from device tree
+[    6.409032] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up rkvdec-supply property in node /power-management@fdd90000/power-controller failed
+[    6.410873] rockchip-vop2 fe040000.vop: Adding to iommu group 0
+[    6.424543] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    6.424602] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 5
+[    6.424857] xhci-hcd xhci-hcd.1.auto: hcc params 0x0220fe64 hci version 0x110 quirks 0x0004008002010010
+[    6.424950] xhci-hcd xhci-hcd.1.auto: irq 93, io mem 0xfd000000
+[    6.425273] xhci-hcd xhci-hcd.1.auto: xHCI Host Controller
+[    6.425306] xhci-hcd xhci-hcd.1.auto: new USB bus registered, assigned bus number 6
+[    6.425338] xhci-hcd xhci-hcd.1.auto: Host supports USB 3.0 SuperSpeed
+[    6.425871] usb usb5: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.01
+[    6.425896] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.425914] usb usb5: Product: xHCI Host Controller
+[    6.425928] usb usb5: Manufacturer: Linux 6.1.172-vendor-rk35xx xhci-hcd
+[    6.425940] usb usb5: SerialNumber: xhci-hcd.1.auto
+[    6.426940] hub 5-0:1.0: USB hub found
+[    6.427027] hub 5-0:1.0: 1 port detected
+[    6.427862] usb usb6: We don't know the algorithms for LPM for this host, disabling LPM.
+[    6.428190] usb usb6: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.01
+[    6.428215] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    6.428231] usb usb6: Product: xHCI Host Controller
+[    6.428244] usb usb6: Manufacturer: Linux 6.1.172-vendor-rk35xx xhci-hcd
+[    6.428258] usb usb6: SerialNumber: xhci-hcd.1.auto
+[    6.429193] hub 6-0:1.0: USB hub found
+[    6.429275] hub 6-0:1.0: 1 port detected
+[    6.433556] mpp_rkvenc fdf40000.rkvenc: Adding to iommu group 6
+[    6.433977] mpp_rkvenc fdf40000.rkvenc: probing start
+[    6.434574] mpp_rkvenc fdf40000.rkvenc: Looking up venc-supply from device tree
+[    6.434959] mpp_rkvenc fdf40000.rkvenc: bin=0
+[    6.435007] mpp_rkvenc fdf40000.rkvenc: Failed to get leakage
+[    6.435085] mpp_rkvenc fdf40000.rkvenc: pvtm = 87630, from nvmem
+[    6.435114] mpp_rkvenc fdf40000.rkvenc: pvtm-volt-sel=1
+[    6.435193] mpp_rkvenc fdf40000.rkvenc: Looking up venc-supply from device tree
+[    6.435253] vdd_logic: could not add device link fdf40000.rkvenc: -EEXIST
+[    6.435800] mpp_rkvenc fdf40000.rkvenc: avs=0
+[    6.437030] mpp_rkvenc fdf40000.rkvenc: using default check_rate_volt
+[    6.437073] mpp_rkvenc fdf40000.rkvenc: l=-2147483648 h=2147483647 hyst=0 l_limit=0 h_limit=0 h_table=0
+[    6.437771] mpp_rkvenc fdf40000.rkvenc: probing finish
+[    6.438495] mpp_vdpu2 fdea0400.vdpu: Adding to iommu group 2
+[    6.438823] mpp_vdpu2 fdea0400.vdpu: probe device
+[    6.439406] mpp_vdpu2 fdea0400.vdpu: probing finish
+[    6.440124] mpp_vepu2 fdee0000.vepu: Adding to iommu group 4
+[    6.440482] mpp_vepu2 fdee0000.vepu: probing start
+[    6.441077] mpp_vepu2 fdee0000.vepu: probing finish
+[    6.441762] mpp-iep2 fdef0000.iep: Adding to iommu group 5
+[    6.442085] mpp-iep2 fdef0000.iep: probe device
+[    6.443114] mpp-iep2 fdef0000.iep: probing finish
+[    6.443986] mpp_jpgdec fded0000.jpegd: Adding to iommu group 3
+[    6.444397] mpp_jpgdec fded0000.jpegd: probe device
+[    6.445054] mpp_jpgdec fded0000.jpegd: probing finish
+[    6.445793] mpp_rkvdec2 fdf80200.rkvdec: Adding to iommu group 7
+[    6.446180] mpp_rkvdec2 fdf80200.rkvdec: rkvdec, probing start
+[    6.446887] mpp_rkvdec2 fdf80200.rkvdec: shared_niu_a is not found!
+[    6.446905] rkvdec2_init:1301: No niu aclk reset resource define
+[    6.446923] mpp_rkvdec2 fdf80200.rkvdec: shared_niu_h is not found!
+[    6.446934] rkvdec2_init:1304: No niu hclk reset resource define
+[    6.446989] mpp_rkvdec2 fdf80200.rkvdec: Looking up vdec-supply from device tree
+[    6.447402] mpp_rkvdec2 fdf80200.rkvdec: bin=0
+[    6.447591] mpp_rkvdec2 fdf80200.rkvdec: idc=46
+[    6.447620] mpp_rkvdec2 fdf80200.rkvdec: idc-volt-sel=0
+[    6.447679] mpp_rkvdec2 fdf80200.rkvdec: pvtm = 87630, from nvmem
+[    6.447706] mpp_rkvdec2 fdf80200.rkvdec: pvtm-volt-sel=1
+[    6.447816] mpp_rkvdec2 fdf80200.rkvdec: Looking up vdec-supply from device tree
+[    6.447868] vdd_logic: could not add device link fdf80200.rkvdec: -EEXIST
+[    6.448390] mpp_rkvdec2 fdf80200.rkvdec: avs=0
+[    6.449353] mpp_rkvdec2 fdf80200.rkvdec: using default check_rate_volt
+[    6.449395] mpp_rkvdec2 fdf80200.rkvdec: l=-2147483648 h=2147483647 hyst=0 l_limit=0 h_limit=0 h_table=0
+[    6.449728] mpp_rkvdec2 fdf80200.rkvdec: sram_start 0x00000000fdcc0000
+[    6.449749] mpp_rkvdec2 fdf80200.rkvdec: rcb_iova 0x0000000010000000
+[    6.449764] mpp_rkvdec2 fdf80200.rkvdec: sram_size 45056
+[    6.449777] mpp_rkvdec2 fdf80200.rkvdec: rcb_size 65536
+[    6.449875] mpp_rkvdec2 fdf80200.rkvdec: min_width 512
+[    6.449991] mpp_rkvdec2 fdf80200.rkvdec: link mode probe finish
+[    6.450125] mpp_rkvdec2 fdf80200.rkvdec: probing finish
+[    6.450143] mpp_rkvdec2 fdf80200.rkvdec: probing finish
+[    6.462231] cpu cpu0: bin=0
+[    6.462329] cpu cpu0: idc=25
+[    6.462392] cpu cpu0: pvtm = 87630, from nvmem
+[    6.462421] cpu cpu0: pvtm-volt-sel=2
+[    6.462443] cpu cpu0: soc version=0, speed=2
+[    6.462520] cpu cpu0: Looking up cpu-supply from device tree
+[    6.465552] cpu cpu0: avs=0
+[    6.465861] cpu cpu0: l=0 h=95000 hyst=5000 l_limit=0 h_limit=0 h_table=0
+[    6.470076] cpu cpu0: EM: OPP:600000 is inefficient
+[    6.470449] cpu cpu0: EM: created perf domain
+[    6.473255] rockchip-pinctrl pinctrl: pin gpio3-1 already requested by rk809-sound; cannot claim for rk-headset
+[    6.473291] rockchip-pinctrl pinctrl: pin-97 (rk-headset) status -22
+[    6.473311] rockchip-pinctrl pinctrl: could not request pin 97 (gpio3-1) from group adw-hp-det  on device rockchip-pinctrl
+[    6.473327] rockchip_headset rk-headset: Error applying setting, reverse things back
+[    6.474382] RKNPU fde40000.npu: Adding to iommu group 1
+[    6.474868] RKNPU fde40000.npu: RKNPU: rknpu iommu is enabled, using iommu mode
+[    6.474948] RKNPU fde40000.npu: Looking up rknpu-supply from device tree
+[    6.475121] RKNPU fde40000.npu: Looking up mem-supply from device tree
+[    6.475134] RKNPU fde40000.npu: Looking up mem-supply property in node /npu@fde40000 failed
+[    6.475191] RKNPU fde40000.npu: can't request region for resource [mem 0xfde40000-0xfde4ffff]
+[    6.475234] RKNPU fde40000.npu: error -ENXIO: IRQ npu_irq not found
+[    6.475732] [drm] Initialized rknpu 0.9.8 20240828 for fde40000.npu on minor 0
+[    6.476273] RKNPU fde40000.npu: bin=0
+[    6.476328] RKNPU fde40000.npu: idc=3
+[    6.476362] RKNPU fde40000.npu: pvtm = 87630, from nvmem
+[    6.476377] RKNPU fde40000.npu: pvtm-volt-sel=2
+[    6.476387] RKNPU fde40000.npu: soc version=0, speed=2
+[    6.476486] RKNPU fde40000.npu: Looking up rknpu-supply from device tree
+[    6.476520] vdd_npu: could not add device link fde40000.npu: -EEXIST
+[    6.477269] RKNPU fde40000.npu: avs=0
+[    6.477442] RKNPU fde40000.npu: l=0 h=2147483647 hyst=5000 l_limit=0 h_limit=0 h_table=0
+[    6.479497] mmc_host mmc2: Bus speed (slot 0) = 50000000Hz (slot req 50000000Hz, actual 50000000HZ div = 0)
+[    6.479652] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    6.482293] mmc2: new high speed SDIO card at address 0001
+[    6.501267] cfg80211: Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    6.501954] cfg80211: Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    6.502063] clk: Disabling unused clocks
+[    6.502907] rockchip-pm rockchip-suspend: not set pwm-regulator-config
+[    6.503530] rockchip-suspend not set sleep-mode-config for mem-lite
+[    6.503542] rockchip-suspend not set wakeup-config for mem-lite
+[    6.503551] rockchip-suspend not set sleep-mode-config for mem-ultra
+[    6.503556] rockchip-suspend not set wakeup-config for mem-ultra
+[    6.505016] ALSA device list:
+[    6.505031]   #0: rockchip-rk809
+[    6.515477] Freeing unused kernel memory: 8128K
+[    6.515695] Run /init as init process
+[    6.515705]   with arguments:
+[    6.515713]     /init
+[    6.515719]   with environment:
+[    6.515724]     HOME=/
+[    6.515730]     TERM=linux
+[    6.515735]     splash=verbose
+[    6.515741]     ubootpart=6f8d9f16-f2df-488e-9ca0-9523143d47cf
+[    6.515747]     cgroup_enable=memory
+[    6.515752]     cgroup_memory=1
+[    7.415375] pwm-backlight backlight: Looking up power-supply from device tree
+[    7.415433] pwm-backlight backlight: Looking up power-supply property in node /backlight failed
+[    7.415491] pwm-backlight backlight: supply power not found, using dummy regulator
+[    7.463625] input: adc-keys as /devices/platform/adc-keys/input/input2
+[    7.467327] rockchip-cpuinfo cpuinfo: SoC		: 35662000
+[    7.467351] rockchip-cpuinfo cpuinfo: Serial		: <REDACTED>
+[    7.569054] rk_gmac-dwmac fe010000.ethernet end1: renamed from eth0
+[    7.650459] panel-simple panel-edp: Looking up power-supply from device tree
+[    7.651045] panel-simple panel-edp: Specify missing connector_type, please specify "connector-type" in dts
+[    7.659438] [drm] all windows should be assigned, full plane mask: Cluster0 | Cluster1 | Esmart0 | Esmart1 | Smart0 | Smart1[0x3f], current plane mask: [0x0]
+[    7.659463] [drm] use default plane mask
+[    7.659504] rockchip-vop2 fe040000.vop: [drm:vop2_bind] vp0 assign plane mask: Cluster0 | Esmart0 | Smart0[0x15], primary plane phy id: Smart0[4]
+[    7.659533] rockchip-vop2 fe040000.vop: [drm:vop2_bind] vp1 assign plane mask: Cluster1 | Esmart1 | Smart1[0x2a], primary plane phy id: Smart1[5]
+[    7.659546] rockchip-vop2 fe040000.vop: [drm:vop2_bind] vp2 assign plane mask: [0x0], primary plane phy id: INVALID[-1]
+[    7.659711] rockchip-vop2 fe040000.vop: [drm:vop2_create_crtc] Cluster0-win0 as cursor plane for vp0
+[    7.659973] rockchip-vop2 fe040000.vop: [drm:vop2_create_crtc] Cluster1-win0 as cursor plane for vp1
+[    7.660090] [drm] failed to init overlay plane Cluster0-win1
+[    7.660097] [drm] failed to init overlay plane Cluster1-win1
+[    7.660346] rockchip-vop2 fe040000.vop: bin=0
+[    7.660442] rockchip-vop2 fe040000.vop: idc=46
+[    7.660461] rockchip-vop2 fe040000.vop: idc-volt-sel=0
+[    7.660594] rockchip-vop2 fe040000.vop: pvtm = 87630, from nvmem
+[    7.660609] rockchip-vop2 fe040000.vop: pvtm-volt-sel=1
+[    7.660680] rockchip-vop2 fe040000.vop: Looking up vop-supply from device tree
+[    7.661408] rockchip-vop2 fe040000.vop: avs=0
+[    7.683577] rockchip-vop2 fe040000.vop: l=-2147483648 h=2147483647 hyst=0 l_limit=0 h_limit=0 h_table=0
+[    7.684134] rockchip-vop2 fe040000.vop: Supported VOP aclk dvfs, normal mode:396000000, reset mode:0, advanced mode:500000000
+[    7.684193] rockchip-drm display-subsystem: bound fe040000.vop (ops 0xffffaf05f3d3b1e0)
+[    7.751977] rockchip-drm display-subsystem: bound fe0c0000.edp (ops 0xffffaf05f3d5b610)
+[    7.752182] dwhdmi-rockchip fe0a0000.hdmi: Looking up avdd-0v9-supply from device tree
+[    7.752201] dwhdmi-rockchip fe0a0000.hdmi: Looking up avdd-0v9-supply property in node /hdmi@fe0a0000 failed
+[    7.752258] dwhdmi-rockchip fe0a0000.hdmi: Looking up avdd-1v8-supply from device tree
+[    7.752271] dwhdmi-rockchip fe0a0000.hdmi: Looking up avdd-1v8-supply property in node /hdmi@fe0a0000 failed
+[    7.752499] dwhdmi-rockchip fe0a0000.hdmi: Detected HDMI TX controller v2.11a with HDCP (DWC HDMI 2.0 TX PHY)
+[    7.757193] dwhdmi-rockchip fe0a0000.hdmi: registered DesignWare HDMI I2C bus driver
+[    7.758034] dwhdmi-rockchip fe0a0000.hdmi: error -ENXIO: IRQ index 1 not found
+[    7.761060] Registered IR keymap rc-cec
+[    7.761231] rc rc0: dw_hdmi as /devices/platform/fe0a0000.hdmi/rc/rc0
+[    7.761427] input: dw_hdmi as /devices/platform/fe0a0000.hdmi/rc/rc0/input3
+[    7.762010] input: hdmi_cec_key as /devices/platform/fe0a0000.hdmi/dw-hdmi-cec.5.auto/input/input4
+[    7.762548] rockchip-drm display-subsystem: bound fe0a0000.hdmi (ops 0xffffaf05f3d5c510)
+[    7.764798] [drm] Initialized rockchip 4.0.0 20140818 for display-subsystem on minor 1
+[    7.904306] rockchip-vop2 fe040000.vop: [drm:vop2_crtc_atomic_enable] Update mode to 1920x1080p56, type: 14(if:eDP0, flag:0x0) for vp1 dclk: 147800000
+[    7.904863] rockchip-vop2 fe040000.vop: [drm:vop2_crtc_atomic_enable] set dclk_vop1 to 147800000, get 147666667
+[    8.119980] Console: switching to colour frame buffer device 240x67
+[    8.163034] rockchip-drm display-subsystem: [drm] fb0: rockchipdrmfb frame buffer device
+[    8.176951] rockchip-drm display-subsystem: [drm] run display error_event monitor
+[    8.181998] input: rockchip-hdmi rockchip-hdmi as /devices/platform/hdmi-sound/sound/card1/input5
+[    8.299799] raid6: neonx8   gen()  3045 MB/s
+[    8.356468] raid6: neonx4   gen()  2953 MB/s
+[    8.413135] raid6: neonx2   gen()  2655 MB/s
+[    8.469806] raid6: neonx1   gen()  2165 MB/s
+[    8.526468] raid6: int64x8  gen()   764 MB/s
+[    8.583132] raid6: int64x4  gen()   918 MB/s
+[    8.639808] raid6: int64x2  gen()  1936 MB/s
+[    8.696464] raid6: int64x1  gen()  1387 MB/s
+[    8.696473] raid6: using algorithm neonx8 gen() 3045 MB/s
+[    8.753128] raid6: .... xor() 2332 MB/s, rmw enabled
+[    8.753137] raid6: using neon recovery algorithm
+[    8.754937] xor: measuring software checksum speed
+[    8.755756]    8regs           :  4103 MB/sec
+[    8.756733]    32regs          :  3402 MB/sec
+[    8.757754]    arm64_neon      :  3252 MB/sec
+[    8.757760] xor: using function: 8regs (4103 MB/sec)
+[    8.809509] Btrfs loaded, crc32c=crc32c-generic, zoned=no, fsverity=no
+[    8.925784] BTRFS: device label armbi_root devid 1 transid 11490 /dev/mmcblk0p2 scanned by btrfs (248)
+[    9.011414] BTRFS info (device mmcblk0p2): first mount of filesystem dd43ea4b-0d8d-4985-92f7-88aea1ce2b4d
+[    9.011471] BTRFS info (device mmcblk0p2): using crc32c (crc32c-generic) checksum algorithm
+[    9.011494] BTRFS info (device mmcblk0p2): using free space tree
+[    9.026140] BTRFS info (device mmcblk0p2): enabling ssd optimizations
+[    9.578308] NET: Registered PF_INET6 protocol family
+[    9.579462] Segment Routing with IPv6
+[    9.579496] In-situ OAM (IOAM) with IPv6
+[    9.656517] systemd[1]: systemd 257.13-1~deb13u1 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +IPE +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBCRYPTSETUP_PLUGINS +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD +BPF_FRAMEWORK +BTF -XKBCOMMON -UTMP +SYSVINIT +LIBARCHIVE)
+[    9.656657] systemd[1]: Detected architecture arm64.
+[    9.661952] systemd[1]: Hostname set to <adw-kiosk>.
+[    9.974689] systemd[1]: bpf-restrict-fs: Failed to link program; assuming BPF LSM is not available.
+[    9.981547] systemd[1]: Using hardware watchdog 'Synopsys DesignWare Watchdog', version 0, device /dev/watchdog0
+[    9.981594] systemd[1]: Watchdog running with a hardware timeout of 44s.
+[   10.350981] systemd[1]: Configuration file /etc/systemd/system/servmon-agent.timer is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+[   10.352446] systemd[1]: Configuration file /etc/systemd/system/servmon-agent.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+[   10.531141] systemd[1]: Condition check resulted in dev-ttyFIQ0.device - /dev/ttyFIQ0 being skipped.
+[   10.538636] systemd[1]: Queued start job for default target graphical.target.
+[   10.568999] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[   10.573317] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[   10.575720] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[   10.577187] systemd[1]: Created slice user.slice - User and Session Slice.
+[   10.577600] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[   10.577837] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[   10.578721] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[   10.578833] systemd[1]: Expecting device dev-disk-by\x2duuid-475A\x2d3869.device - /dev/disk/by-uuid/475A-3869...
+[   10.579019] systemd[1]: Reached target paths.target - Path Units.
+[   10.579098] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[   10.579183] systemd[1]: Reached target slices.target - Slice Units.
+[   10.579296] systemd[1]: Reached target swap.target - Swaps.
+[   10.579933] systemd[1]: Listening on syslog.socket - Syslog Socket.
+[   10.583093] systemd[1]: Listening on systemd-creds.socket - Credential Encryption/Decryption.
+[   10.583665] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[   10.584213] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[   10.584724] systemd[1]: Listening on systemd-journald.socket - Journal Sockets.
+[   10.584917] systemd[1]: systemd-pcrextend.socket - TPM PCR Measurements skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.584994] systemd[1]: systemd-pcrlock.socket - Make TPM PCR Policy skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.585407] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[   10.585699] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[   10.592710] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[   10.597348] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[   10.602711] systemd[1]: Mounting run-lock.mount - Legacy Locks Directory /run/lock...
+[   10.607828] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[   10.621044] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[   10.631374] systemd[1]: Starting fake-hwclock-load.service - Restore the current clock...
+[   10.637686] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+[   10.661408] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[   10.674639] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[   10.692294] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[   10.700323] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[   10.730946] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[   10.754840] systemd[1]: Starting nftables.service - nftables...
+[   10.755266] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[   10.765230] systemd[1]: Starting systemd-journald.service - Journal Service...
+[   10.776430] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[   10.776641] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.777029] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.794374] systemd[1]: Starting systemd-udev-load-credentials.service - Load udev Rules from Credentials...
+[   10.804413] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[   10.830787] fuse: init (API version 7.38)
+[   10.860125] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[   10.861420] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[   10.862377] systemd[1]: Mounted run-lock.mount - Legacy Locks Directory /run/lock.
+[   10.863523] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[   10.864451] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[   10.872985] systemd[1]: fake-hwclock-load.service: Deactivated successfully.
+[   10.877839] gsensor_mir3da 1-0027: sensor_register_device: mir3da, id = 33
+[   10.877871] i2c i2c-1: sensor_probe: gs_da223,0000000052d4f46b
+[   10.877929] gsensor_mir3da 1-0027: sensor_chip_init:gs_da223:devid=0x0,ops=0x00000000185ea990
+[   10.886741] systemd[1]: Finished fake-hwclock-load.service - Restore the current clock.
+[   10.889084] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[   10.891131] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[   10.892390] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[   10.895325] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[   10.896445] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[   10.898491] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[   10.899701] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[   10.901773] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[   10.902941] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[   10.916683] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[   10.918181] input: mir3da as /devices/virtual/input/input6
+[   10.926909] input: gsensor as /devices/platform/fe5a0000.i2c/i2c-1/1-0027/input/input7
+[   10.927231] gsensor_mir3da 1-0027: sensor_irq_init:use polling,delay=30 ms
+[   10.927448] gsensor_mir3da 1-0027: sensor_misc_device_register:miscdevice: mma8452_daemon
+[   10.927462] gsensor_mir3da 1-0027: sensor_probe:initialized ok,sensor name:mir3da,type:2,id=33
+
+[   10.967532] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[   10.967674] systemd[1]: systemd-fsck-root.service - File System Check on Root Device skipped, unmet condition check ConditionPathExists=!/run/initramfs/fsck-root
+[   10.980603] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[   11.000643] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[   11.006638] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[   11.020276] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[   11.024254] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[   11.050978] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[   11.053923] systemd-journald[339]: Collecting audit messages is disabled.
+[   11.055932] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[   11.111004] systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+[   11.134685] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[   11.138615] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[   11.142142] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, unmet condition check ConditionNeedsUpdate=/etc
+[   11.152609] systemd[1]: Starting systemd-pstore.service - Platform Persistent Storage Archival...
+[   11.161212] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[   11.161594] systemd[1]: systemd-sysusers.service - Create System Users skipped, no trigger condition checks were met.
+[   11.192792] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[   11.192931] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[   11.204201] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[   11.253678] systemd[1]: Starting systemd-resolved.service - Network Name Resolution...
+[   11.268045] systemd[1]: Finished nftables.service - nftables.
+[   11.277729] systemd[1]: Finished systemd-pstore.service - Platform Persistent Storage Archival.
+[   11.294771] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[   11.295802] systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[   11.295927] systemd[1]: Reached target network-pre.target - Preparation for Network.
+[   11.349900] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[   11.351324] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[   11.359354] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[   11.688048] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[   11.750477] systemd[1]: Started systemd-resolved.service - Network Name Resolution.
+[   11.751152] systemd[1]: Reached target nss-lookup.target - Host and Network Name Lookups.
+[   11.825890] systemd[1]: Mounting tmp.mount - /tmp...
+[   11.856098] systemd[1]: Started systemd-journald.service - Journal Service.
+[   11.952980] systemd-journald[339]: Received client request to flush runtime journal.
+[   11.969352] systemd-journald[339]: /var/log/journal/<REDACTED-MACHINE-ID>/system.journal: Realtime clock jumped backwards relative to last journal entry, rotating.
+[   11.969385] systemd-journald[339]: Rotating system journal.
+[   12.362713] systemd-journald[339]: Time jumped backwards, rotating.
+[   13.146340] rockchip-pm-domain fdd90000.power-management:power-controller: Looking up gpu-supply from device tree
+[   13.148909] panfrost fde60000.gpu: clock rate = 594000000
+[   13.149003] panfrost fde60000.gpu: bus_clock rate = 500000000
+[   13.149087] panfrost fde60000.gpu: Looking up mali-supply from device tree
+[   13.159543] panfrost fde60000.gpu: mali-g52 id 0x7402 major 0x1 minor 0x0 status 0x0
+[   13.159574] panfrost fde60000.gpu: features: 00000000,00000cf7, issues: 00000000,00000400
+[   13.159583] panfrost fde60000.gpu: Features: L2:0x07110206 Shader:0x00000002 Tiler:0x00000209 Mem:0x1 MMU:0x00002823 AS:0xff JS:0x7
+[   13.159593] panfrost fde60000.gpu: shader_present=0x1 l2_present=0x1
+[   13.165318] [drm] Initialized panfrost 1.2.0 20180908 for fde60000.gpu on minor 2
+[   13.352156] rk805-pwrkey rk817-pwrkey: Probing rk817-pwrkey -> rk809 pwrkey
+[   13.359707] input: rk809 pwrkey as /devices/platform/fdd40000.i2c/i2c-0/0-0020/rk817-pwrkey/input/input8
+[   13.375112] silead: loading out-of-tree module taints kernel.
+[   13.385819] silead_ts 1-0040: Looking up vddio-supply from device tree
+[   13.414642] silead_ts 1-0040: Looking up avdd-supply from device tree
+[   13.414678] silead_ts 1-0040: Looking up avdd-supply property in node /i2c@fe5a0000/touchscreen@40 failed
+[   13.414738] silead_ts 1-0040: supply avdd not found, using dummy regulator
+[   13.500692] silead_ts 1-0040: Silead chip ID: 0x80360000
+[   13.622028] brcmfmac: brcmf_fw_alloc_request: using brcm/brcmfmac43430-sdio for chip BCM43430/1
+[   13.625909] brcmfmac mmc2:0001:1: Direct firmware load for brcm/brcmfmac43430-sdio.adw,ad-c05.bin failed with error -2
+[   13.679176] usbcore: registered new interface driver brcmfmac
+[   13.738662] [dhd] _dhd_module_init: in Dongle Host Driver, version 101.10.591.52.27 (20240409-1)(20240411-2)(d83d8d7)
+               drivers/net/wireless/rockchip_wlan/rkwifi/bcmdhd compiled on Nov 15 2026 at 05:44:38
+
+[   13.738688] [dhd] STATIC-MSG) dhd_static_buf_init : 101.10.361.36 (wlan=r892223-20231107-1)
+[   13.738766] [dhd] STATIC-MSG) dhd_init_wlan_mem : prealloc ok for index 0: 1102848(1077K)
+[   13.738782] [WLAN_RFKILL]: rockchip_wifi_get_oob_irq: Enter
+[   13.739641] [dhd] dhd_wlan_init_gpio: WL_HOST_WAKE=-1, oob_irq=105, oob_irq_flags=0x4
+[   13.739661] [dhd] dhd_wlan_init_gpio: WL_REG_ON=-1
+[   13.739666] [dhd] dhd_wifi_platform_load: Enter
+[   13.739672] [dhd] Power-up adapter 'DHD generic adapter'
+[   13.739769] [dhd] wifi_platform_set_power = 1, delay: 200 msec
+[   13.739780] [dhd] ======== PULL WL_REG_ON(-1) HIGH! ========
+[   13.739863] [WLAN_RFKILL]: rockchip_wifi_power: 1
+[   13.739871] [BT_RFKILL]: rfkill_get_bt_power_state: rfkill-bt driver has not Successful initialized
+[   13.739878] [WLAN_RFKILL]: wifi turn on power [GPIO-1-0]
+[   13.788618] brcmfmac: brcmf_c_preinit_dcmds: Firmware: BCM43430/1 wl0: Mar 30 2021 01:12:21 version 7.45.98.118 (7d96287 CY) FWID 01-32059766
+[   13.954526] [dhd] wifi_platform_set_power = 1, sleep done: 200 msec
+[   13.954556] [dhd] wifi_platform_bus_enumerate device present 1
+[   13.954563] [dhd] ======== Card detection to detect SDIO card! ========
+[   14.024112] Bluetooth: HCI UART driver ver 2.3
+[   14.024136] Bluetooth: HCI UART protocol H4 registered
+[   14.024142] Bluetooth: HCI UART protocol BCSP registered
+[   14.024147] Bluetooth: HCI UART protocol ATH3K registered
+[   14.024238] Bluetooth: HCI UART protocol Three-wire (H5) registered
+[   14.024551] Bluetooth: HCI UART protocol Intel registered
+[   14.024793] Bluetooth: HCI UART protocol Broadcom registered
+[   14.024840] Bluetooth: HCI UART protocol QCA registered
+[   14.024847] Bluetooth: HCI UART protocol AG6XX registered
+[   14.024894] Bluetooth: HCI UART protocol AIC (H4) registered
+[   14.025291] hci_uart_bcm serial0-0: Looking up vbat-supply from device tree
+[   14.025491] hci_uart_bcm serial0-0: Looking up vddio-supply from device tree
+[   14.143450] of_dma_request_slave_channel: dma-names property of node '/serial@fe650000' missing or empty
+[   14.143493] dw-apb-uart fe650000.serial: failed to request DMA, use interrupt mode
+[   14.383434] Bluetooth: hci0: BCM: chip id 94
+[   14.384490] Bluetooth: hci0: BCM: features 0x2e
+[   14.387194] Bluetooth: hci0: BCM43430A1
+[   14.387223] Bluetooth: hci0: BCM43430A1 (001.002.009) build 0000
+[   14.437686] Bluetooth: hci0: BCM43430A1 'brcm/BCM43430A1.hcd' Patch
+[   14.906098] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[   14.906119] Bluetooth: BNEP filters: protocol multicast
+[   14.906139] Bluetooth: BNEP socket layer initialized
+[   15.155122] rk_gmac-dwmac fe010000.ethernet end1: Register MEM_TYPE_PAGE_POOL RxQ-0
+[   15.155693] phy_rtl8201f_led_fixup in
+[   15.157614] rk_gmac-dwmac fe010000.ethernet end1: PHY [stmmac-1:00] driver [RTL8201F Fast Ethernet] (irq=POLL)
+[   15.158183] dwmac4: Master AXI performs any burst length
+[   15.158223] rk_gmac-dwmac fe010000.ethernet end1: No Safety Features support found
+[   15.158252] rk_gmac-dwmac fe010000.ethernet end1: IEEE 1588-2008 Advanced Timestamp supported
+[   15.158613] rk_gmac-dwmac fe010000.ethernet end1: registered PTP clock
+[   15.162489] rk_gmac-dwmac fe010000.ethernet end1: configuring for phy/rmii link mode
+[   15.211690] Bluetooth: hci0: BCM: features 0x2e
+[   15.214302] Bluetooth: hci0: BCM43438A1 26MHz AP6212A1_CL1 BT4.0 OTP-BD-0034
+[   15.214331] Bluetooth: hci0: BCM43430A1 (001.002.009) build 0106
+[   15.247682] Bluetooth: MGMT ver 1.22
+[   15.285235] Bluetooth: RFCOMM TTY layer initialized
+[   15.285281] Bluetooth: RFCOMM socket layer initialized
+[   15.285315] Bluetooth: RFCOMM ver 1.11
+[   16.086536] [dhd] failed to power up DHD generic adapter, 0 retry left
+[   16.102766] [dhd] wifi_platform_set_power = 0, delay: 10 msec
+[   16.102796] [dhd] ======== PULL WL_REG_ON(-1) LOW! ========
+[   16.102804] [WLAN_RFKILL]: rockchip_wifi_power: 0
+[   16.102809] [BT_RFKILL]: rfkill_get_bt_power_state: rfkill-bt driver has not Successful initialized
+[   16.102816] [BT_RFKILL]: rfkill_get_bt_power_state: rfkill-bt driver has not Successful initialized
+[   16.102821] [WLAN_RFKILL]: wifi shut off power [GPIO-1-1]
+[   16.113149] [dhd] wifi_platform_set_power = 0, sleep done: 10 msec
+[   16.113187] [dhd] wifi_platform_bus_enumerate device present 0
+[   16.113193] [dhd] ======== Card detection to remove SDIO card! ========
+[   16.113199] [dhd] failed to power up DHD generic adapter, max retry reached**
+[   16.113209] [dhd] unregister wifi platform drivers
+[   16.113213] [dhd] wifi_platform_bus_enumerate device present 0
+[   16.113218] [dhd] ======== Card detection to remove SDIO card! ========
+[   16.113227] [dhd] _dhd_module_init: Failed to load the driver, try cnt 0
+[   16.113236] [dhd] _dhd_module_init: Failed to load driver max retry reached**
+[   16.113241] [dhd] STATIC-MSG) dhd_static_buf_exit : Enter
+[   16.113340] [dhd] _dhd_module_init: Exit err=-19
+[   16.356270] gsensor_mir3da 1-0027: set sensor poll time to 200ms
+[   16.385310] gsensor_mir3da 1-0027: sensor on: starting poll sensor data 196ms
+[   16.759617] input: adw-cursor-park as /devices/virtual/input/input9
+[   16.872221] tun: Universal TUN/TAP device driver, 1.6
+[   17.861038] input: silead_ts as /devices/platform/fe5a0000.i2c/i2c-1/1-0040/input/input10
+[   18.750735] IPv6: ADDRCONF(NETDEV_CHANGE): wlan0: link becomes ready
+[   21.524456] ttyFIQ ttyFIQ0: tty_port_close_start: tty->count = 1 port count = 2
+[   28.036628] platform mtd_vendor_storage: deferred probe pending
+[   28.036653] platform spdif-sound: deferred probe pending
+[ 9601.404932] Purging 536576 bytes
+[10500.657647] Purging 1269760 bytes
+[10500.689272] Purging 786432 bytes
+[10501.523768] Purging 1007616 bytes
+[10501.524691] Purging 524288 bytes
+[10502.072080] Purging 536576 bytes
+[10502.180697] Purging 565248 bytes
+[10502.215504] Purging 561152 bytes
+[10502.216343] Purging 561152 bytes
+[10502.217246] Purging 532480 bytes
+[10502.260845] Purging 557056 bytes
+[10691.244788] panfrost_gem_shrinker_scan: 8 callbacks suppressed
+[10691.244808] Purging 2162688 bytes
+[10691.298310] Purging 811008 bytes
+[10691.309168] Purging 2011136 bytes
+[10691.310130] Purging 745472 bytes
+[10691.312295] Purging 1810432 bytes
+[10691.326336] Purging 1810432 bytes
+[10691.328382] Purging 1810432 bytes
+[10691.330039] Purging 1810432 bytes
+[10691.332542] Purging 942080 bytes
+[10691.334016] Purging 528384 bytes
+[10876.764105] panfrost_gem_shrinker_scan: 35 callbacks suppressed
+[10876.764128] Purging 782336 bytes
+[10876.768738] Purging 552960 bytes
+[10876.769801] Purging 528384 bytes
+[10876.774647] Purging 536576 bytes
+[10876.775401] Purging 528384 bytes
+[10876.776168] Purging 528384 bytes
+[10876.776882] Purging 524288 bytes
+[10876.784456] Purging 561152 bytes
+[10876.786883] Purging 524288 bytes
+[10876.787781] Purging 524288 bytes
+[11248.839417] panfrost_gem_shrinker_scan: 57 callbacks suppressed
+[11248.839446] Purging 2379776 bytes
+[11248.843665] Purging 2379776 bytes
+[11248.850813] Purging 2379776 bytes
+[11248.854670] Purging 897024 bytes
+[11248.857307] Purging 843776 bytes
+[11248.860946] Purging 679936 bytes
+[11248.863978] Purging 991232 bytes
+[11248.867349] Purging 1011712 bytes
+[11248.990515] Purging 741376 bytes
+[11248.993372] Purging 532480 bytes
+[12792.265105] panfrost_gem_shrinker_scan: 23 callbacks suppressed
+[12792.265136] Purging 6225920 bytes
+[12792.305827] Purging 585728 bytes
+[12792.314945] Purging 573440 bytes
+[12792.315896] Purging 528384 bytes
+[12792.329788] Purging 577536 bytes
+[12792.331294] Purging 524288 bytes
+[12792.332174] Purging 569344 bytes
+[12792.333043] Purging 557056 bytes
+[12792.335017] Purging 532480 bytes
+[12792.335819] Purging 524288 bytes
+[12977.960568] panfrost_gem_shrinker_scan: 34 callbacks suppressed
+[12977.960602] Purging 548864 bytes
+[12977.964508] Purging 655360 bytes
+[12977.965636] Purging 532480 bytes
+[12977.980819] Purging 528384 bytes
+[12977.981900] Purging 552960 bytes
+[12977.982877] Purging 540672 bytes
+[12977.984157] Purging 536576 bytes
+[12977.986024] Purging 2461696 bytes
+[12978.016298] Purging 598016 bytes
+[12978.017828] Purging 557056 bytes
+[13349.742738] panfrost_gem_shrinker_scan: 84 callbacks suppressed
+[13349.742757] Purging 2142208 bytes
+[13349.744780] Purging 536576 bytes
+[13349.748622] Purging 561152 bytes
+[13349.751873] Purging 524288 bytes
+[13349.754510] Purging 524288 bytes
+[13349.756688] Purging 524288 bytes
+[13349.762878] Purging 524288 bytes
+[13349.765640] Purging 524288 bytes
+[13349.771280] Purging 524288 bytes
+[13349.773582] Purging 524288 bytes
+[14891.818715] panfrost_gem_shrinker_scan: 40 callbacks suppressed
+[14891.818755] Purging 1347584 bytes
+[14891.822354] Purging 573440 bytes
+[14891.823995] Purging 552960 bytes
+[14891.827553] Purging 749568 bytes
+[14891.828396] Purging 294912 bytes
+[14891.866763] Purging 32768 bytes
+[14891.869754] Purging 131072 bytes
+[14891.887180] Purging 294912 bytes
+[14891.910454] Purging 131072 bytes
+[14891.992769] Purging 65536 bytes
+[15635.487709] panfrost_gem_shrinker_scan: 20 callbacks suppressed
+[15635.487729] Purging 4280320 bytes
+[15635.513120] Purging 720896 bytes
+[15635.517086] Purging 524288 bytes
+[15635.518608] Purging 544768 bytes
+[15635.519491] Purging 536576 bytes
+[15635.520424] Purging 528384 bytes
+[15635.522228] Purging 557056 bytes
+[15635.523214] Purging 532480 bytes
+[15635.524018] Purging 540672 bytes
+[15635.529437] Purging 532480 bytes
+[16994.729372] panfrost_gem_shrinker_scan: 21 callbacks suppressed
+[16994.729394] Purging 552960 bytes
+[16994.739482] Purging 1007616 bytes
+[16994.740809] Purging 880640 bytes
+[16994.787689] Purging 581632 bytes
+[16994.794388] Purging 565248 bytes
+[16994.795112] Purging 163840 bytes
+[16994.807443] Purging 294912 bytes
+[16994.897537] Purging 32768 bytes
+[16994.903296] Purging 32768 bytes
+[16994.937439] Purging 17170432 bytes
+[17179.509545] panfrost_gem_shrinker_scan: 2 callbacks suppressed
+[17179.509576] Purging 548864 bytes
+[17179.517366] Purging 524288 bytes
+[17179.518384] Purging 716800 bytes
+[17179.521721] Purging 528384 bytes
+[17179.535932] Purging 1478656 bytes
+[17179.536946] Purging 782336 bytes
+[17179.538039] Purging 557056 bytes
+[17179.541603] Purging 528384 bytes
+[17179.543717] Purging 532480 bytes
+[17179.564281] Purging 528384 bytes
+[17365.458847] panfrost_gem_shrinker_scan: 8 callbacks suppressed
+[17365.458871] Purging 532480 bytes
+[17365.460045] Purging 524288 bytes
+[17365.470644] Purging 565248 bytes
+[17365.475178] Purging 528384 bytes
+[17365.476465] Purging 569344 bytes
+[17365.477540] Purging 569344 bytes
+[17365.478611] Purging 532480 bytes
+[17365.494255] Purging 577536 bytes
+[17365.497477] Purging 532480 bytes
+[17365.500461] Purging 532480 bytes
+[19094.423945] panfrost_gem_shrinker_scan: 3 callbacks suppressed
+[19094.423964] Purging 552960 bytes
+[19094.427267] Purging 573440 bytes
+[19094.428855] Purging 544768 bytes
+[19094.431083] Purging 942080 bytes
+[19094.434130] Purging 540672 bytes
+[19094.435224] Purging 540672 bytes
+[19094.436413] Purging 524288 bytes
+[19094.437640] Purging 528384 bytes
+[19094.438497] Purging 524288 bytes
+[19094.439544] Purging 524288 bytes
+[19280.558506] panfrost_gem_shrinker_scan: 16 callbacks suppressed
+[19280.558524] Purging 540672 bytes
+[19280.562140] Purging 524288 bytes
+[19280.562896] Purging 524288 bytes
+[19280.563654] Purging 524288 bytes
+[19280.573188] Purging 524288 bytes
+[19280.574144] Purging 524288 bytes
+[19280.575557] Purging 524288 bytes
+[19280.576440] Purging 524288 bytes
+[19280.577237] Purging 524288 bytes
+[19280.578487] Purging 532480 bytes
+[19840.055129] panfrost_gem_shrinker_scan: 43 callbacks suppressed
+[19840.055169] Purging 2142208 bytes
+[19840.060860] Purging 2142208 bytes
+[19840.062553] Purging 2142208 bytes
+[19840.067713] Purging 573440 bytes
+[19840.068661] Purging 532480 bytes
+[19840.070207] Purging 524288 bytes
+[19840.074201] Purging 524288 bytes
+[19840.075298] Purging 524288 bytes
+[19840.076616] Purging 524288 bytes
+[19840.077538] Purging 524288 bytes
+[23297.061493] panfrost_gem_shrinker_scan: 35 callbacks suppressed
+[23297.061518] Purging 528384 bytes
+[23297.066709] Purging 860160 bytes
+[23297.067861] Purging 1228800 bytes
+[23297.068963] Purging 729088 bytes
+[23297.083370] Purging 847872 bytes
+[23297.084018] Purging 536576 bytes
+[23297.087045] Purging 4362240 bytes
+[23297.087912] Purging 532480 bytes
+[23297.088845] Purging 524288 bytes
+[23297.089724] Purging 524288 bytes
+[23482.726236] panfrost_gem_shrinker_scan: 13 callbacks suppressed
+[23482.726255] Purging 634880 bytes
+[23482.734862] Purging 557056 bytes
+[23482.736190] Purging 1363968 bytes
+[23482.739225] Purging 3092480 bytes
+[23482.740053] Purging 1048576 bytes
+[23482.740939] Purging 565248 bytes
+[23482.741776] Purging 524288 bytes
+[23482.742484] Purging 524288 bytes
+[23482.743239] Purging 524288 bytes
+[23482.744073] Purging 524288 bytes
+[23668.220640] panfrost_gem_shrinker_scan: 24 callbacks suppressed
+[23668.220662] Purging 9256960 bytes
+[23668.317648] Purging 12877824 bytes
+[23668.545668] Purging 4292608 bytes
+[23668.549113] Purging 4292608 bytes
+[23668.558224] Purging 12877824 bytes
+[23670.514662] Purging 4292608 bytes
+[23670.518160] Purging 4292608 bytes
+[23853.755115] Purging 860160 bytes
+[23853.759849] Purging 540672 bytes
+[23853.792805] Purging 524288 bytes
+[23853.798896] Purging 524288 bytes
+[23853.801897] Purging 524288 bytes
+[23853.804989] Purging 524288 bytes
+[23853.808380] Purging 524288 bytes
+[23853.811590] Purging 524288 bytes
+[23853.816720] Purging 524288 bytes
+[23853.820377] Purging 524288 bytes
+[24226.524554] panfrost_gem_shrinker_scan: 24 callbacks suppressed
+[24226.524575] Purging 2326528 bytes
+[24226.532222] Purging 561152 bytes
+[24226.537879] Purging 532480 bytes
+[24226.546216] Purging 557056 bytes
+[24226.549234] Purging 524288 bytes
+[24226.550127] Purging 528384 bytes
+[24226.553355] Purging 524288 bytes
+[24226.554142] Purging 524288 bytes
+[24226.554807] Purging 524288 bytes
+[24226.556306] Purging 524288 bytes
+[25401.152153] panfrost_gem_shrinker_scan: 65 callbacks suppressed
+[25401.152172] Purging 847872 bytes
+[25401.162919] Purging 1073152 bytes
+[25401.177470] Purging 524288 bytes
+[25401.179105] Purging 585728 bytes
+[25401.179988] Purging 401408 bytes
+[25401.180380] Purging 65536 bytes
+[25401.209150] Purging 131072 bytes
+[25401.645099] Purging 524288 bytes
+[25401.647479] Purging 561152 bytes
+[25401.650671] Purging 557056 bytes
+[25770.665741] panfrost_gem_shrinker_scan: 2 callbacks suppressed
+[25770.665760] Purging 585728 bytes
+[25770.666582] Purging 524288 bytes
+[25770.667887] Purging 524288 bytes
+[25770.668588] Purging 524288 bytes
+[25770.700847] Purging 524288 bytes
+[25770.704851] Purging 524288 bytes
+[25770.709169] Purging 524288 bytes
+[25770.711944] Purging 524288 bytes
+[25770.716136] Purging 557056 bytes
+[25770.719034] Purging 434176 bytes
+[26147.169926] panfrost_gem_shrinker_scan: 5 callbacks suppressed
+[26147.169943] Purging 2498560 bytes
+[26147.176292] Purging 524288 bytes
+[26147.179871] Purging 524288 bytes
+[26147.183352] Purging 524288 bytes
+[26147.187928] Purging 524288 bytes
+[26147.192119] Purging 524288 bytes
+[26147.194824] Purging 524288 bytes
+[26147.197515] Purging 524288 bytes
+[26147.200633] Purging 1196032 bytes
+[26147.203465] Purging 532480 bytes
+[27501.385591] panfrost_gem_shrinker_scan: 16 callbacks suppressed
+[27501.385637] Purging 2506752 bytes
+[27501.390295] Purging 610304 bytes
+[27501.391771] Purging 610304 bytes
+[27501.398729] Purging 974848 bytes
+[27501.400565] Purging 786432 bytes
+[27501.402843] Purging 1056768 bytes
+[27501.405600] Purging 2580480 bytes
+[27501.436819] Purging 540672 bytes
+[27501.438695] Purging 528384 bytes
+[27501.439517] Purging 524288 bytes
+[27688.107938] panfrost_gem_shrinker_scan: 48 callbacks suppressed
+[27688.107966] Purging 671744 bytes
+[27688.112015] Purging 712704 bytes
+[27688.115991] Purging 774144 bytes
+[27688.124292] Purging 569344 bytes
+[27688.127950] Purging 524288 bytes
+[27688.131548] Purging 524288 bytes
+[27688.135262] Purging 761856 bytes
+[27688.142577] Purging 573440 bytes
+[27688.146104] Purging 524288 bytes
+[27688.149231] Purging 524288 bytes
+[29789.195564] panfrost_gem_shrinker_scan: 41 callbacks suppressed
+[29789.195583] Purging 872448 bytes
+[29789.198832] Purging 675840 bytes
+[29789.200071] Purging 540672 bytes
+[29789.201397] Purging 536576 bytes
+[29789.273846] Purging 528384 bytes
+[29789.285081] Purging 536576 bytes
+[29789.294924] Purging 540672 bytes
+[29789.295929] Purging 544768 bytes
+[29789.296880] Purging 524288 bytes
+[29789.298373] Purging 1028096 bytes
+[29979.930706] panfrost_gem_shrinker_scan: 24 callbacks suppressed
+[29979.930729] Purging 12890112 bytes
+[30353.007510] Purging 716800 bytes
+[30353.010870] Purging 536576 bytes
+[30353.013906] Purging 557056 bytes
+[30353.016968] Purging 524288 bytes
+[30353.019670] Purging 524288 bytes
+[30353.021746] Purging 524288 bytes
+[30353.024677] Purging 978944 bytes
+[30353.039817] Purging 2867200 bytes
+[30353.042852] Purging 524288 bytes
+[30353.045545] Purging 524288 bytes
+[31706.139506] panfrost_gem_shrinker_scan: 78 callbacks suppressed
+[31706.139524] Purging 548864 bytes
+[31706.142850] Purging 733184 bytes
+[31706.155451] Purging 16896000 bytes
+[31890.185414] Purging 2228224 bytes
+[31890.269847] Purging 2142208 bytes
+[31890.275908] Purging 2142208 bytes
+[31890.277101] Purging 540672 bytes
+[31890.285403] Purging 552960 bytes
+[31890.287308] Purging 528384 bytes
+[31890.289497] Purging 557056 bytes
+[31890.290554] Purging 524288 bytes
+[31890.292153] Purging 540672 bytes
+[31890.293190] Purging 561152 bytes
+[33806.561268] panfrost_gem_shrinker_scan: 49 callbacks suppressed
+[33806.561318] Purging 716800 bytes
+[33806.566555] Purging 544768 bytes
+[33806.568149] Purging 774144 bytes
+[33806.574506] Purging 557056 bytes
+[33806.582677] Purging 9056256 bytes
+[33806.743827] Purging 12877824 bytes
+[33992.371456] Purging 610304 bytes
+[33992.373003] Purging 552960 bytes
+[33992.377247] Purging 872448 bytes
+[33992.378600] Purging 528384 bytes
+[33992.379637] Purging 528384 bytes
+[33992.380669] Purging 540672 bytes
+[33992.387411] Purging 528384 bytes
+[33992.400422] Purging 524288 bytes
+[33992.401394] Purging 524288 bytes
+[33992.402303] Purging 524288 bytes
+[34555.358800] panfrost_gem_shrinker_scan: 55 callbacks suppressed
+[34555.358848] Purging 581632 bytes
+[34555.364753] Purging 524288 bytes
+[34555.378523] Purging 524288 bytes
+[34555.381862] Purging 524288 bytes
+[34555.384800] Purging 524288 bytes
+[34555.388250] Purging 524288 bytes
+[34555.391394] Purging 524288 bytes
+[34555.396182] Purging 524288 bytes
+[34555.399276] Purging 524288 bytes
+[34555.404003] Purging 524288 bytes
+[35907.335900] panfrost_gem_shrinker_scan: 47 callbacks suppressed
+[35907.335928] Purging 4313088 bytes
+[35907.378666] Purging 585728 bytes
+[35907.384630] Purging 532480 bytes
+[35907.386794] Purging 876544 bytes
+[35907.393627] Purging 552960 bytes
+[35907.394312] Purging 237568 bytes
+[35907.421645] Purging 294912 bytes
+[35907.431970] Purging 294912 bytes
+[35907.663344] Purging 16896000 bytes
+[35908.089218] Purging 16896000 bytes
+[36092.366675] Purging 532480 bytes
+[36092.367690] Purging 552960 bytes
+[36092.369292] Purging 548864 bytes
+[36092.383478] Purging 548864 bytes
+[36092.384384] Purging 569344 bytes
+[36092.385618] Purging 540672 bytes
+[36092.386574] Purging 573440 bytes
+[36092.387401] Purging 573440 bytes
+[36092.388252] Purging 532480 bytes
+[36092.390277] Purging 548864 bytes
+[36654.593996] panfrost_gem_shrinker_scan: 63 callbacks suppressed
+[36654.594016] Purging 1073152 bytes
+[36654.600764] Purging 1392640 bytes
+[36654.604785] Purging 2158592 bytes
+[36654.621264] Purging 17100800 bytes
+[36654.625671] Purging 4292608 bytes
+[36654.630714] Purging 4292608 bytes
+[36654.643739] Purging 12877824 bytes
+[36654.653888] Purging 524288 bytes
+[36654.658708] Purging 4292608 bytes
+[36654.669508] Purging 6037504 bytes
+[38012.235118] Purging 778240 bytes
+[38012.312037] Purging 561152 bytes
+[38012.320651] Purging 974848 bytes
+[38012.322058] Purging 536576 bytes
+[38012.331279] Purging 13107200 bytes
+[38012.441548] Purging 4292608 bytes
+[38012.508733] Purging 4292608 bytes
+[38012.555421] Purging 12877824 bytes
+[38945.715034] Purging 1331200 bytes
+[38945.715773] Purging 552960 bytes
+[38945.811417] Purging 528384 bytes
+[38945.819808] Purging 524288 bytes
+[38945.824515] Purging 561152 bytes
+[38945.827344] Purging 561152 bytes
+[38945.829665] Purging 540672 bytes
+[38945.832528] Purging 532480 bytes
+[38945.838995] Purging 524288 bytes
+[38945.842108] Purging 532480 bytes
+[40112.229086] panfrost_gem_shrinker_scan: 20 callbacks suppressed
+[40112.229112] Purging 905216 bytes
+[40112.278107] Purging 524288 bytes
+[40112.280632] Purging 524288 bytes
+[40112.281465] Purging 266240 bytes
+[40112.330557] Purging 65536 bytes
+[40112.429680] Purging 585728 bytes
+[40112.439884] Purging 552960 bytes
+[40112.440844] Purging 544768 bytes
+[40112.441643] Purging 540672 bytes
+[40112.442566] Purging 524288 bytes
+[40298.018083] panfrost_gem_shrinker_scan: 2 callbacks suppressed
+[40298.018109] Purging 2342912 bytes
+[40298.024874] Purging 2142208 bytes
+[40298.027181] Purging 2142208 bytes
+[40298.028291] Purging 630784 bytes
+[40298.030065] Purging 548864 bytes
+[40298.036124] Purging 536576 bytes
+[40298.036849] Purging 528384 bytes
+[40298.037683] Purging 528384 bytes
+[40298.038423] Purging 524288 bytes
+[40298.039048] Purging 524288 bytes
+[42397.834338] panfrost_gem_shrinker_scan: 28 callbacks suppressed
+[42397.834356] Purging 552960 bytes
+[42397.837825] Purging 524288 bytes
+[42397.839058] Purging 524288 bytes
+[42397.840118] Purging 524288 bytes
+[42585.108919] Purging 16244736 bytes
+[44313.097278] Purging 532480 bytes
+[44313.098308] Purging 851968 bytes
+[44313.103245] Purging 692224 bytes
+[44313.104071] Purging 561152 bytes
+[44313.105455] Purging 524288 bytes
+[44313.112860] Purging 532480 bytes
+[44313.114224] Purging 557056 bytes
+[44313.126480] Purging 294912 bytes
+[44313.145844] Purging 32768 bytes
+[44313.187316] Purging 73728 bytes
+[44498.923820] panfrost_gem_shrinker_scan: 5 callbacks suppressed
+[44498.923839] Purging 2392064 bytes
+[44498.929242] Purging 532480 bytes
+[44498.930922] Purging 565248 bytes
+[44498.931834] Purging 524288 bytes
+[44498.943292] Purging 524288 bytes
+[44498.944994] Purging 1257472 bytes
+[44498.946092] Purging 1265664 bytes
+[44498.949202] Purging 2703360 bytes
+[44498.950029] Purging 544768 bytes
+[44498.951751] Purging 524288 bytes
+[46420.429076] panfrost_gem_shrinker_scan: 14 callbacks suppressed
+[46420.429097] Purging 565248 bytes
+[46420.437570] Purging 782336 bytes
+[46420.444527] Purging 9052160 bytes
+[46420.451633] Purging 9052160 bytes
+[46420.452586] Purging 811008 bytes
+[46420.468609] Purging 745472 bytes
+[46420.471943] Purging 679936 bytes
+[46420.480259] Purging 9052160 bytes
+[46420.498228] Purging 679936 bytes
+[46420.511320] Purging 16089088 bytes
+[46612.246464] panfrost_gem_shrinker_scan: 1 callbacks suppressed
+[46612.246489] Purging 1048576 bytes
+[46612.251720] Purging 552960 bytes
+[46612.259284] Purging 528384 bytes
+[46612.261078] Purging 536576 bytes
+[46612.262439] Purging 528384 bytes
+[46612.271979] Purging 577536 bytes
+[46612.272913] Purging 561152 bytes
+[46612.274427] Purging 524288 bytes
+[46612.275327] Purging 524288 bytes
+[46612.276397] Purging 569344 bytes
+[46990.070627] panfrost_gem_shrinker_scan: 24 callbacks suppressed
+[46990.070646] Purging 741376 bytes
+[46990.100382] Purging 12877824 bytes
+[46991.799831] Purging 856064 bytes
+[46991.800765] Purging 811008 bytes
+[46991.801567] Purging 679936 bytes
+[46991.802351] Purging 745472 bytes
+[46991.883140] Purging 9392128 bytes
+[46991.892483] Purging 9052160 bytes
+[47176.553942] Purging 2539520 bytes
+[47176.557518] Purging 2142208 bytes
+[47176.562452] Purging 2142208 bytes
+[47176.567227] Purging 532480 bytes
+[47176.573045] Purging 524288 bytes
+[47176.577050] Purging 536576 bytes
+[47176.581452] Purging 524288 bytes
+[47176.585100] Purging 524288 bytes
+[47176.588076] Purging 524288 bytes
+[47176.592034] Purging 524288 bytes
+[48712.519040] panfrost_gem_shrinker_scan: 50 callbacks suppressed
+[48712.519059] Purging 974848 bytes
+[48712.527231] Purging 548864 bytes
+[48712.528223] Purging 544768 bytes
+[48712.529300] Purging 548864 bytes
+[48712.530716] Purging 552960 bytes
+[48712.533321] Purging 552960 bytes
+[48712.536252] Purging 561152 bytes
+[48712.537943] Purging 557056 bytes
+[48712.581654] Purging 524288 bytes
+[48712.584026] Purging 544768 bytes
+[50621.580311] panfrost_gem_shrinker_scan: 24 callbacks suppressed
+[50621.580331] Purging 585728 bytes
+[50621.584014] Purging 1024000 bytes
+[50621.585313] Purging 643072 bytes
+[50621.589965] Purging 528384 bytes
+[50621.590582] Purging 327680 bytes
+[50621.624451] Purging 163840 bytes
+[50621.654175] Purging 65536 bytes
+[50621.663503] Purging 32768 bytes
+[50621.731675] Purging 16928768 bytes
+[50621.732504] Purging 262144 bytes
+[50809.048575] panfrost_gem_shrinker_scan: 3 callbacks suppressed
+[50809.048594] Purging 1081344 bytes
+[50809.050132] Purging 2146304 bytes
+[50809.055865] Purging 536576 bytes
+[50809.056926] Purging 552960 bytes
+[50809.058363] Purging 524288 bytes
+[50809.059318] Purging 524288 bytes
+[50809.060094] Purging 532480 bytes
+[50809.080212] Purging 557056 bytes
+[50809.083957] Purging 770048 bytes
+[50809.085230] Purging 532480 bytes
+[51181.891098] panfrost_gem_shrinker_scan: 58 callbacks suppressed
+[51181.891126] Purging 2142208 bytes
+[51181.896490] Purging 2142208 bytes
+[51181.898149] Purging 2142208 bytes
+[51181.905711] Purging 573440 bytes
+[51181.909498] Purging 524288 bytes
+[51181.911251] Purging 524288 bytes
+[51181.912109] Purging 524288 bytes
+[51181.912944] Purging 524288 bytes
+[51182.064871] Purging 4227072 bytes
+[51182.154674] Purging 524288 bytes
+[52720.985448] panfrost_gem_shrinker_scan: 14 callbacks suppressed
+[52720.985468] Purging 847872 bytes
+[52720.990938] Purging 917504 bytes
+[52720.992397] Purging 823296 bytes
+[52720.994506] Purging 532480 bytes
+[52721.033865] Purging 847872 bytes
+[52721.035491] Purging 1146880 bytes
+[52721.036825] Purging 573440 bytes
+[52721.037875] Purging 557056 bytes
+[52721.038663] Purging 294912 bytes
+[52721.064643] Purging 131072 bytes
+[53279.045910] panfrost_gem_shrinker_scan: 10 callbacks suppressed
+[53279.045933] Purging 528384 bytes
+[53279.049496] Purging 536576 bytes
+[53279.052443] Purging 954368 bytes
+[53279.055040] Purging 679936 bytes
+[53279.084168] Purging 745472 bytes
+[53279.086641] Purging 745472 bytes
+[53279.089358] Purging 569344 bytes
+[53279.092419] Purging 552960 bytes
+[53279.113492] Purging 532480 bytes
+[53279.116287] Purging 557056 bytes
+[54823.253989] panfrost_gem_shrinker_scan: 69 callbacks suppressed
+[54823.254013] Purging 741376 bytes
+[54823.260765] Purging 983040 bytes
+[54823.262352] Purging 790528 bytes
+[54823.263912] Purging 581632 bytes
+[54823.274260] Purging 524288 bytes
+[54823.275869] Purging 524288 bytes
+[54823.276615] Purging 294912 bytes
+[54823.287421] Purging 32768 bytes
+[54823.339845] Purging 98304 bytes
+[54823.343419] Purging 294912 bytes
+[55008.727851] panfrost_gem_shrinker_scan: 15 callbacks suppressed
+[55008.727870] Purging 1171456 bytes
+[55008.732373] Purging 1298432 bytes
+[55008.735183] Purging 544768 bytes
+[55008.737759] Purging 524288 bytes
+[55008.740893] Purging 524288 bytes
+[55008.744404] Purging 524288 bytes
+[55008.750962] Purging 524288 bytes
+[55008.754260] Purging 524288 bytes
+[55008.757446] Purging 524288 bytes
+[55008.760513] Purging 524288 bytes
+[55014.689565] panfrost_gem_shrinker_scan: 1 callbacks suppressed
+[55014.689587] Purging 1609728 bytes
+[55014.885891] Purging 1609728 bytes
+[55014.893371] Purging 1609728 bytes
+[55015.631550] Purging 3018752 bytes
+[55015.689372] Purging 3018752 bytes
+[55015.918194] Purging 3018752 bytes
+[55195.452801] Purging 565248 bytes
+[55195.456922] Purging 524288 bytes
+[55195.457803] Purging 524288 bytes
+[55195.465568] Purging 524288 bytes
+[55195.467000] Purging 524288 bytes
+[55195.467773] Purging 524288 bytes
+[55195.468905] Purging 548864 bytes
+[55195.470327] Purging 524288 bytes
+[55195.471263] Purging 524288 bytes
+[55195.472257] Purging 544768 bytes
+[55569.544778] panfrost_gem_shrinker_scan: 58 callbacks suppressed
+[55569.544798] Purging 1060864 bytes
+[55569.547648] Purging 1069056 bytes
+[55569.552063] Purging 569344 bytes
+[55569.555273] Purging 548864 bytes
+[55569.558085] Purging 548864 bytes
+[55569.563489] Purging 524288 bytes
+[55569.567758] Purging 524288 bytes
+[56926.327091] Purging 561152 bytes
+[56926.333885] Purging 4313088 bytes
+[56926.346051] Purging 12881920 bytes
+[56926.365869] Purging 16904192 bytes
+[56926.388168] Purging 17379328 bytes
+[59026.495893] Purging 2404352 bytes
+[59026.506830] Purging 593920 bytes
+[59026.508933] Purging 2404352 bytes
+[59026.509546] Purging 593920 bytes
+[59026.511020] Purging 614400 bytes
+[59026.521789] Purging 557056 bytes
+[59026.523023] Purging 585728 bytes
+[59026.523808] Purging 524288 bytes
+[59026.524520] Purging 524288 bytes
+[59026.525886] Purging 524288 bytes
+[59210.864050] panfrost_gem_shrinker_scan: 27 callbacks suppressed
+[59210.864070] Purging 2146304 bytes
+[59210.886571] Purging 737280 bytes
+[59210.895359] Purging 548864 bytes
+[59210.896467] Purging 524288 bytes
+[59210.897570] Purging 552960 bytes
+[59210.898886] Purging 524288 bytes
+[59210.900170] Purging 528384 bytes
+[59210.901053] Purging 577536 bytes
+[59210.901936] Purging 532480 bytes
+[59210.903649] Purging 577536 bytes
+[59775.085982] panfrost_gem_shrinker_scan: 29 callbacks suppressed
+[59775.086003] Purging 1048576 bytes
+[59775.140779] Purging 1048576 bytes
+[59775.169983] Purging 2297856 bytes
+[59775.197039] Purging 4378624 bytes
+[59775.201730] Purging 4292608 bytes
+[59775.232377] Purging 17235968 bytes
+[59775.247386] Purging 16932864 bytes
+[59775.251307] Purging 528384 bytes
+[59775.254711] Purging 528384 bytes
+[59775.268442] Purging 13025280 bytes
+[61129.055884] panfrost_gem_shrinker_scan: 38 callbacks suppressed
+[61129.055905] Purging 565248 bytes
+[61129.076262] Purging 573440 bytes
+[61129.077551] Purging 524288 bytes
+[61129.080935] Purging 524288 bytes
+[61129.098381] Purging 532480 bytes
+[61129.099340] Purging 557056 bytes
+[61129.100263] Purging 524288 bytes
+[61129.101195] Purging 524288 bytes
+[61129.103940] Purging 557056 bytes
+[61287.395346] Purging 540672 bytes
+[61287.506070] Purging 544768 bytes
+[61287.976183] Purging 552960 bytes
+[61288.167378] Purging 552960 bytes
+[61288.237326] Purging 1421312 bytes
+[61288.376754] Purging 557056 bytes
+[61288.439112] Purging 528384 bytes
+[61289.120437] Purging 552960 bytes
+[61289.229283] Purging 548864 bytes
+[61289.500390] Purging 552960 bytes
+[61292.511863] panfrost_gem_shrinker_scan: 8 callbacks suppressed
+[61292.511891] Purging 532480 bytes
+[61292.584324] Purging 528384 bytes
+[61292.703244] Purging 536576 bytes
+[61292.994026] Purging 585728 bytes
+[61293.463242] Purging 532480 bytes
+[61297.466342] Purging 561152 bytes
+[61299.382315] Purging 2293760 bytes
+[61300.375472] Purging 2519040 bytes
+[61305.293082] Purging 2220032 bytes
+[61307.075630] Purging 2293760 bytes
+[61310.181645] Purging 974848 bytes
+[61310.430165] Purging 528384 bytes
+[61310.755860] Purging 1187840 bytes
+[61310.786332] Purging 2203648 bytes
+[61310.791732] Purging 528384 bytes
+[61310.794235] Purging 569344 bytes
+[61313.054140] Purging 524288 bytes
+[61316.284940] Purging 524288 bytes
+[61316.292244] Purging 540672 bytes
+[61316.293520] Purging 561152 bytes
+[61316.319319] Purging 524288 bytes
+[61316.325185] Purging 524288 bytes
+[61316.325985] Purging 524288 bytes
+[61316.363331] Purging 524288 bytes
+[61316.370808] Purging 524288 bytes
+[61316.372111] Purging 524288 bytes
+[61316.406761] Purging 524288 bytes
+[61325.596704] panfrost_gem_shrinker_scan: 46 callbacks suppressed
+[61325.596746] Purging 3018752 bytes
+[61330.995714] Purging 540672 bytes
+[61332.047049] Purging 643072 bytes
+[61333.003585] Purging 532480 bytes
+[61333.799432] Purging 552960 bytes
+[61334.060422] Purging 528384 bytes
+[61334.302694] Purging 532480 bytes
+[61334.585551] Purging 532480 bytes
+[61335.798156] Purging 2293760 bytes
+[61336.205432] Purging 557056 bytes
+[61336.678256] Purging 589824 bytes
+[61337.534851] Purging 552960 bytes
+[61338.876671] Purging 528384 bytes
+[61343.118632] Purging 544768 bytes
+[61343.165312] Purging 565248 bytes
+[61343.197179] Purging 528384 bytes
+[61343.199701] Purging 540672 bytes
+[61343.249515] Purging 524288 bytes
+[61343.251510] Purging 557056 bytes
+[61343.252714] Purging 565248 bytes
+[61343.766717] Purging 573440 bytes
+[61344.734804] Purging 524288 bytes
+[61345.192142] Purging 532480 bytes
+[61361.841120] panfrost_gem_shrinker_scan: 2 callbacks suppressed
+[61361.841160] Purging 2293760 bytes
+[61362.135153] Purging 970752 bytes
+[61362.309816] Purging 548864 bytes
+[61362.731691] Purging 548864 bytes
+[61363.326667] Purging 2015232 bytes
+[61363.589098] Purging 745472 bytes
+[61364.022072] Purging 581632 bytes
+[61364.243905] Purging 544768 bytes
+[61364.330690] Purging 581632 bytes
+[61364.536385] Purging 548864 bytes
+[61366.959134] panfrost_gem_shrinker_scan: 1 callbacks suppressed
+[61366.959166] Purging 585728 bytes
+[61366.999305] Purging 2424832 bytes
+[61367.001603] Purging 532480 bytes
+[61368.771762] Purging 557056 bytes
+[61369.785418] Purging 548864 bytes
+[61387.519282] Purging 2334720 bytes
+[61387.950016] Purging 540672 bytes
+[61392.215755] Purging 3018752 bytes
+[61392.910206] Purging 532480 bytes
+[61395.736042] Purging 2293760 bytes
+[61396.569731] Purging 552960 bytes
+[61397.595600] Purging 544768 bytes
+[61397.615847] Purging 569344 bytes
+[61397.617395] Purging 557056 bytes
+[61399.453686] Purging 536576 bytes
+[61400.040871] Purging 561152 bytes
+[61400.172363] Purging 2609152 bytes
+[61400.313755] Purging 532480 bytes
+[61400.454364] Purging 524288 bytes
+[61401.793447] Purging 524288 bytes
+[61404.354160] Purging 753664 bytes
+[61405.094819] Purging 577536 bytes
+[61409.828858] Purging 557056 bytes
+[61409.846887] Purging 524288 bytes
+[61409.847895] Purging 524288 bytes
+[61414.960045] Purging 765952 bytes
+[61414.985831] Purging 2293760 bytes
+[61414.987147] Purging 532480 bytes
+[61448.714663] Purging 692224 bytes
+[61448.735829] Purging 843776 bytes
+[61448.737361] Purging 524288 bytes
+[61451.634952] Purging 561152 bytes
+[61451.746093] Purging 544768 bytes
+[61451.747145] Purging 524288 bytes
+[61452.900303] Purging 2293760 bytes
+[61453.081828] Purging 552960 bytes
+[61453.518646] Purging 544768 bytes
+[61453.621089] Purging 552960 bytes
+[61484.734953] panfrost_gem_shrinker_scan: 1 callbacks suppressed
+[61484.734972] Purging 524288 bytes
+[61484.818682] Purging 552960 bytes
+[61484.897185] Purging 909312 bytes
+[61484.924106] Purging 2748416 bytes
+[61484.926400] Purging 536576 bytes
+[61498.789920] Purging 974848 bytes
+[61500.486164] Purging 573440 bytes
+[61500.610482] Purging 532480 bytes
+[61506.384905] Purging 1126400 bytes
+[61506.413618] Purging 524288 bytes
+[61506.422431] Purging 557056 bytes
+[61506.423439] Purging 557056 bytes
+[61506.487131] Purging 524288 bytes
+[61506.489166] Purging 532480 bytes
+[61506.490390] Purging 557056 bytes
+[61506.501635] Purging 524288 bytes
+[61506.502790] Purging 524288 bytes
+[61506.503866] Purging 667648 bytes
+[61523.680812] panfrost_gem_shrinker_scan: 16 callbacks suppressed
+[61523.680835] Purging 974848 bytes
+[61523.770934] Purging 532480 bytes
+[61523.931395] Purging 557056 bytes
+[61524.056830] Purging 548864 bytes
+[61524.064309] Purging 528384 bytes
+[61524.065460] Purging 552960 bytes
+[61524.265046] Purging 548864 bytes
+[61524.327228] Purging 548864 bytes
+[61524.599259] Purging 532480 bytes
+[61524.686824] Purging 544768 bytes
+[61529.121704] panfrost_gem_shrinker_scan: 11 callbacks suppressed
+[61529.121725] Purging 3018752 bytes
+[61529.128034] Purging 3018752 bytes
+[61529.130566] Purging 3018752 bytes
+[61530.477567] Purging 954368 bytes
+[61530.851836] Purging 724992 bytes
+[61531.429248] Purging 524288 bytes
+[61531.454574] Purging 536576 bytes
+[61531.455559] Purging 532480 bytes
+[61533.361206] Purging 536576 bytes
+[61533.541782] Purging 581632 bytes
+[61534.776210] panfrost_gem_shrinker_scan: 7 callbacks suppressed
+[61534.776232] Purging 1810432 bytes
+[61534.875218] Purging 745472 bytes
+[61534.896556] Purging 749568 bytes
+[61534.898689] Purging 1810432 bytes
+[61534.899553] Purging 811008 bytes
+[61547.787305] Purging 540672 bytes
+[61548.328971] Purging 2027520 bytes
+[61548.536515] Purging 2150400 bytes
+[61548.659621] Purging 2011136 bytes
+[61548.770759] Purging 811008 bytes
+[61548.835297] Purging 524288 bytes
+[61548.875449] Purging 532480 bytes
+[61548.878266] Purging 524288 bytes
+[61551.260750] Purging 745472 bytes
+[61551.479331] Purging 548864 bytes
+[61553.500880] panfrost_gem_shrinker_scan: 7 callbacks suppressed
+[61553.500901] Purging 610304 bytes
+[61553.523315] Purging 13148160 bytes
+[61553.531867] Purging 9052160 bytes
+[61555.441678] Purging 8294400 bytes
+[61560.632099] Purging 536576 bytes
+[61560.708593] Purging 876544 bytes
+[61560.807349] Purging 917504 bytes
+[61560.822685] Purging 2678784 bytes
+[61560.825193] Purging 811008 bytes
+[61562.168940] Purging 2678784 bytes
+[61568.496344] Purging 831488 bytes
+[61595.240215] Purging 548864 bytes
+[61595.259873] Purging 524288 bytes
+[61595.260839] Purging 524288 bytes
+[61595.261855] Purging 528384 bytes
+[61621.446664] Purging 3018752 bytes
+[61696.133834] Purging 4235264 bytes
+[61696.176140] Purging 638976 bytes
+[61696.181837] Purging 983040 bytes
+[61696.183240] Purging 548864 bytes
+[61696.192932] Purging 557056 bytes
+[61696.194016] Purging 524288 bytes
+[61696.194855] Purging 524288 bytes
+[61696.195969] Purging 557056 bytes
+[61696.197313] Purging 524288 bytes
+[61696.198469] Purging 524288 bytes
+[61801.989440] panfrost_gem_shrinker_scan: 8 callbacks suppressed
+[61801.989462] Purging 2711552 bytes
+[61802.061838] Purging 1089536 bytes
+[61802.071847] Purging 2363392 bytes
+[61802.072848] Purging 540672 bytes
+[61802.153489] Purging 524288 bytes
+[61802.159655] Purging 524288 bytes
+[61802.160484] Purging 524288 bytes
+[61802.168713] Purging 573440 bytes
+[61802.169644] Purging 552960 bytes
+[61802.170414] Purging 557056 bytes
+[61808.875028] panfrost_gem_shrinker_scan: 37 callbacks suppressed
+[61808.875052] Purging 9052160 bytes
+[61808.882962] Purging 3018752 bytes
+[61808.888011] Purging 3018752 bytes
+[61808.902139] Purging 9457664 bytes
+[61808.918275] Purging 16896000 bytes
+[61808.938431] Purging 9052160 bytes
+[61912.137167] Purging 557056 bytes
+[61912.147033] Purging 536576 bytes
+[61912.148060] Purging 585728 bytes
+[61912.611118] Purging 524288 bytes
+[61912.617536] Purging 864256 bytes
+[61912.618545] Purging 524288 bytes
+[61971.950001] Purging 876544 bytes
+[61971.960331] Purging 557056 bytes
+[61971.961811] Purging 524288 bytes
+[61972.410048] Purging 524288 bytes
+[61972.417793] Purging 524288 bytes
+[61972.418642] Purging 524288 bytes
+[61972.426031] Purging 532480 bytes
+[61972.427054] Purging 585728 bytes
+[61972.428431] Purging 557056 bytes
+[61972.429363] Purging 524288 bytes
+[62002.255023] Purging 974848 bytes
+[62002.268671] Purging 811008 bytes
+[62002.269785] Purging 745472 bytes
+[62002.271069] Purging 548864 bytes
+[62002.363815] Purging 548864 bytes
+[62002.374997] Purging 2011136 bytes
+[62002.376351] Purging 724992 bytes
+[62002.458682] Purging 528384 bytes
+[62002.588676] Purging 860160 bytes
+[62002.602745] Purging 811008 bytes
+[62007.585615] panfrost_gem_shrinker_scan: 19 callbacks suppressed
+[62007.585640] Purging 536576 bytes
+[62007.717396] Purging 2502656 bytes
+[62007.915016] Purging 610304 bytes
+[62007.928569] Purging 606208 bytes
+[62007.930214] Purging 532480 bytes
+[62007.934994] Purging 524288 bytes
+[62010.647668] Purging 3026944 bytes
+[62010.811037] Purging 2678784 bytes
+[62011.298393] Purging 2580480 bytes
+[62011.479525] Purging 4243456 bytes
+[62012.731339] panfrost_gem_shrinker_scan: 8 callbacks suppressed
+[62012.731363] Purging 528384 bytes
+[62012.771367] Purging 581632 bytes
+[62012.772152] Purging 524288 bytes
+[62012.772851] Purging 524288 bytes
+[62012.964303] Purging 524288 bytes
+[62013.524904] Purging 733184 bytes
+[62013.534259] Purging 552960 bytes
+[62013.545088] Purging 13254656 bytes
+[62013.663366] Purging 4292608 bytes
+[62013.751775] Purging 4292608 bytes
+[62017.989329] panfrost_gem_shrinker_scan: 22 callbacks suppressed
+[62017.989356] Purging 13303808 bytes
+[62018.280327] Purging 4292608 bytes
+[62018.322303] Purging 16093184 bytes
+[62018.414987] Purging 12877824 bytes
+[62018.429497] Purging 4292608 bytes
+[62018.451531] Purging 4292608 bytes
+[62018.452853] Purging 524288 bytes
+[62018.794902] Purging 536576 bytes
+[62018.802868] Purging 675840 bytes
+[62018.805206] Purging 675840 bytes
+[62024.265188] panfrost_gem_shrinker_scan: 71 callbacks suppressed
+[62024.265215] Purging 1323008 bytes
+[62024.467506] Purging 1048576 bytes
+[62026.603580] Purging 532480 bytes
+[62026.604356] Purging 528384 bytes
+[62026.614344] Purging 851968 bytes
+[62026.615792] Purging 528384 bytes
+[62026.621721] Purging 2363392 bytes
+[62026.927735] Purging 2011136 bytes
+[62032.908805] Purging 1175552 bytes
+[62033.237139] Purging 8359936 bytes
+[62039.894894] Purging 581632 bytes
+[62040.380984] Purging 548864 bytes
+[62040.471534] Purging 524288 bytes
+[62040.655447] Purging 528384 bytes
+[62040.665266] Purging 524288 bytes
+[62040.667395] Purging 557056 bytes
+[62043.703402] Purging 1048576 bytes
+[62046.828948] Purging 2572288 bytes
+[62048.401478] Purging 954368 bytes
+[62048.641820] Purging 548864 bytes
+[62050.727150] Purging 1232896 bytes
+[62061.464413] Purging 536576 bytes
+[62061.488208] Purging 524288 bytes
+[62061.531060] Purging 524288 bytes
+[62061.539018] Purging 561152 bytes
+[62061.541170] Purging 565248 bytes
+[62061.591920] Purging 557056 bytes
+[62061.637817] Purging 524288 bytes
+[62061.650849] Purging 524288 bytes
+[62061.651924] Purging 557056 bytes
+[62061.754721] Purging 528384 bytes
+[62091.580218] panfrost_gem_shrinker_scan: 3 callbacks suppressed
+[62091.580244] Purging 614400 bytes
+[62092.410454] Purging 532480 bytes

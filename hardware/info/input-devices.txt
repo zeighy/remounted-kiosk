@@ -1,0 +1,114 @@
+I: Bus=0019 Vendor=524b Product=0006 Version=0100
+N: Name="fe6e0030.pwm"
+P: Phys=gpio-keys/remotectl
+S: Sysfs=/devices/platform/fe6e0030.pwm/input/input0
+U: Uniq=
+H: Handlers=kbd event0 
+B: PROP=0
+B: EV=3
+B: KEY=70010 20000000000000 0 100010002000000 780000040008800 1e16c000000000 4ffc
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="rockchip-rk809 Headset"
+P: Phys=ALSA
+S: Sysfs=/devices/platform/rk809-sound/sound/card0/input1
+U: Uniq=
+H: Handlers=event1 
+B: PROP=0
+B: EV=21
+B: SW=14
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="adc-keys"
+P: Phys=adc-keys/input0
+S: Sysfs=/devices/platform/adc-keys/input/input2
+U: Uniq=
+H: Handlers=kbd event2 
+B: PROP=0
+B: EV=3
+B: KEY=40000800 c000000000000 0
+
+I: Bus=001e Vendor=0000 Product=0000 Version=0001
+N: Name="dw_hdmi"
+P: Phys=dw_hdmi/input0
+S: Sysfs=/devices/platform/fe0a0000.hdmi/rc/rc0/input3
+U: Uniq=
+H: Handlers=kbd event3 
+B: PROP=20
+B: EV=100017
+B: KEY=ffffc000000000 3ff 0 400000320fc200 40830c900000000 0 210300 49d2c040ec00 1e378000000000 8010000010000000
+B: REL=3
+B: MSC=10
+
+I: Bus=0019 Vendor=0001 Product=0001 Version=0100
+N: Name="hdmi_cec_key"
+P: Phys=hdmi_cec_key/input0
+S: Sysfs=/devices/platform/fe0a0000.hdmi/dw-hdmi-cec.5.auto/input/input4
+U: Uniq=
+H: Handlers=event4 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="rockchip-hdmi rockchip-hdmi"
+P: Phys=ALSA
+S: Sysfs=/devices/platform/hdmi-sound/sound/card1/input5
+U: Uniq=
+H: Handlers=event5 
+B: PROP=0
+B: EV=21
+B: SW=40
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="mir3da"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input6
+U: Uniq=
+H: Handlers=event6 js0 
+B: PROP=0
+B: EV=9
+B: ABS=7
+
+I: Bus=0000 Vendor=0000 Product=0000 Version=0000
+N: Name="gsensor"
+P: Phys=
+S: Sysfs=/devices/platform/fe5a0000.i2c/i2c-1/1-0027/input/input7
+U: Uniq=
+H: Handlers=event7 js1 
+B: PROP=0
+B: EV=9
+B: ABS=7
+
+I: Bus=0019 Vendor=0000 Product=0000 Version=0000
+N: Name="rk809 pwrkey"
+P: Phys=rk809_pwrkey/input0
+S: Sysfs=/devices/platform/fdd40000.i2c/i2c-0/0-0020/rk817-pwrkey/input/input8
+U: Uniq=
+H: Handlers=kbd event8 
+B: PROP=0
+B: EV=3
+B: KEY=10000000000000 0
+
+I: Bus=0006 Vendor=0001 Product=0001 Version=0001
+N: Name="adw-cursor-park"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input9
+U: Uniq=
+H: Handlers=mouse0 event9 
+B: PROP=0
+B: EV=7
+B: KEY=10000 0 0 0 0
+B: REL=3
+
+I: Bus=0018 Vendor=0000 Product=0000 Version=0000
+N: Name="silead_ts"
+P: Phys=input/ts
+S: Sysfs=/devices/platform/fe5a0000.i2c/i2c-1/1-0040/input/input10
+U: Uniq=
+H: Handlers=mouse1 event10 
+B: PROP=2
+B: EV=b
+B: KEY=400 0 0 0 0 0
+B: ABS=260800000000003
+

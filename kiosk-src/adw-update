@@ -1,0 +1,75 @@
+#!/bin/bash
+# adw-update: nightly security updates with a btrfs snapshot first and an automatic rollback if the
+# kiosk is not healthy after the reboot (see adw-update-verify).
+# Runs from adw-update.timer inside the screen-off window.
+# Usage: adw-update [--dry-run | --status | --resume]
+#   --status  show backoff/pause state and the rollback log
+#   --resume  clear a backoff or pause after rollbacks (next nightly run updates again)
+#
+# Backoff after rollbacks (state kept in the btrfs top level, outside every snapshot, so a rollback
+# cannot erase it): 1st consecutive rollback -> skip 3 days, 2nd -> skip 7 days, 3rd -> paused until
+# --resume. A successful update resets the count.
+set -uo pipefail
+STATE=/var/lib/adw-update; TOP=/run/adw-btrfs; KEEP=3
+mkdir -p "$STATE"
+log() { echo "adw-update: $*"; }
+dev=$(findmnt -no SOURCE / | sed 's/\[.*//')
+mkdir -p "$TOP"; mountpoint -q "$TOP" || mount -o subvolid=5 "$dev" "$TOP" || { log "cannot mount btrfs top level"; exit 1; }
+trap 'mountpoint -q "$TOP" && umount "$TOP"' EXIT
+SF="$TOP/adw-update-state"
+state_get() { grep -s "^$1=" "$SF" | tail -n1 | cut -d= -f2-; }
+state_set() { touch "$SF"; sed -i "/^$1=/d" "$SF"; echo "$1=$2" >> "$SF"; }
+
+fails=$(state_get fails); fails=${fails:-0}
+until=$(state_get until); until=${until:-0}
+now=$(date +%s)
+
+case "${1:-}" in
+	--status)
+		echo "consecutive rollbacks: $fails"
+		if [ "$fails" -ge 3 ]; then echo "automatic updates: PAUSED (run: sudo adw-update --resume)"
+		elif [ "$until" -gt "$now" ]; then echo "automatic updates: backing off until $(date -d @"$until" '+%F %R')"
+		else echo "automatic updates: active"; fi
+		echo "running root: $(btrfs subvolume show / | head -n1)"
+		echo "snapshots:"; ls -1 "$TOP/@snapshots" 2>/dev/null | grep -v '\.boot\.tar$' | sed 's/^/  /'
+		echo "rollback log (/boot/adw-rollback.log):"; tail -n 5 /boot/adw-rollback.log 2>/dev/null | sed 's/^/  /'
+		exit 0 ;;
+	--resume)
+		state_set fails 0; state_set until 0
+		echo "$(date -Is) RESUMED by admin" >> /boot/adw-rollback.log
+		log "backoff cleared; updates resume on the next nightly run"; exit 0 ;;
+esac
+DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
+
+if [ "$fails" -ge 3 ]; then log "paused after $fails consecutive rollbacks (sudo adw-update --resume)"; exit 0; fi
+if [ "$until" -gt "$now" ]; then log "backing off after a rollback until $(date -d @"$until" '+%F %R')"; exit 0; fi
+
+# 1) refresh package lists and see whether anything (security/updates, holds respected) is pending
+apt-get update -qq || { log "apt-get update failed (offline?), skipping"; exit 0; }
+pending=$(unattended-upgrade --dry-run -v 2>/dev/null | grep -E "^Packages that will be upgraded:" | cut -d: -f2- | xargs)
+if [ -z "$pending" ]; then log "nothing to upgrade"; exit 0; fi
+log "pending: $pending"
+[ $DRY = 1 ] && { log "dry run: stopping before snapshot"; exit 0; }
+
+# 2) snapshot the running root subvolume (writable, so it can become the default on rollback)
+cur=$(btrfs subvolume show / | head -n1)   # path from the top level, e.g. "@" or "@snapshots/pre-update-..."
+mkdir -p "$TOP/@snapshots"
+snap="@snapshots/pre-update-$(date +%Y%m%d-%H%M)"
+btrfs subvolume snapshot "$TOP/$cur" "$TOP/$snap" >/dev/null || { log "snapshot failed, not updating"; exit 1; }
+tar -C /boot -cf "$TOP/$snap.boot.tar" . 2>/dev/null   # /boot is FAT (not in the snapshot)
+log "snapshot $snap"
+
+# 3) upgrade (security + stable updates only; held kernel/u-boot/dtb untouched)
+unattended-upgrade -v 2>&1 | tail -n 20
+rc=${PIPESTATUS[0]}
+
+# 4) prune old snapshots (keep the newest $KEEP; never the running root or the new snapshot)
+ls -1d "$TOP"/@snapshots/pre-update-* 2>/dev/null | grep -v '\.boot\.tar$' \
+	| grep -vxF -e "$TOP/$cur" -e "$TOP/$snap" | sort | head -n -$((KEEP - 1)) | while read -r old; do
+	btrfs subvolume delete "$old" >/dev/null && rm -f "$old.boot.tar" && log "pruned $(basename "$old")"
+done
+
+# 5) reboot into the updated system; adw-update-verify decides keep vs. roll back
+echo "$snap" > "$STATE/pending-verify"
+log "upgrade finished (rc=$rc); rebooting to verify"
+sync; systemctl reboot

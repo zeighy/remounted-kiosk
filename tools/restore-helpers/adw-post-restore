@@ -1,0 +1,29 @@
+#!/bin/bash
+# adw-post-restore - added by the backup kit (2026-12-03). Run once, as root, on the
+# board after a restore:   sudo adw-post-restore
+#   1. moves the backup GPT header to the end of the disk and grows the root
+#      partition (p2) and its btrfs filesystem to fill the disk (online, safe)
+#   2. gives this board its own machine-id (the image carries one shared ID)
+#   3. creates any missing SSH host keys
+set -euo pipefail
+[ "$(id -u)" = 0 ] || { echo "run as root (sudo adw-post-restore)"; exit 1; }
+
+ROOTPART=$(findmnt -n -o SOURCE / | sed 's/\[.*//')        # e.g. /dev/mmcblk0p2
+DISK=/dev/$(lsblk -n -o PKNAME "$ROOTPART")
+PARTNUM=$(cat /sys/class/block/$(basename "$ROOTPART")/partition)
+echo "root is $ROOTPART on $DISK (partition $PARTNUM)"
+
+before=$(lsblk -b -n -o SIZE "$ROOTPART")
+sfdisk --no-reread --relocate gpt-bak-std "$DISK" >/dev/null 2>&1 || true
+echo ", +" | sfdisk -q --no-reread -N "$PARTNUM" "$DISK"
+partx -u -n "$PARTNUM" "$DISK"
+btrfs filesystem resize max / >/dev/null
+after=$(lsblk -b -n -o SIZE "$ROOTPART")
+echo "root partition: $((before/1024/1024)) MiB -> $((after/1024/1024)) MiB"; df -h / | tail -1
+
+old=$(cat /etc/machine-id)
+rm -f /etc/machine-id; systemd-machine-id-setup >/dev/null
+echo "machine-id: $old -> $(cat /etc/machine-id)"
+
+ssh-keygen -A >/dev/null; echo "ssh host keys present:"; ls /etc/ssh/ssh_host_*_key.pub
+echo "done. A reboot is recommended."
